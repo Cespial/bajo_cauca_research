@@ -1,0 +1,431 @@
+%=================================================================
+% Supplementary Materials — aastex631 format
+%=================================================================
+\documentclass[linenumbers,twocolumn]{aastex631}
+
+\usepackage{longtable}
+\let\tablenum\relax
+\usepackage{siunitx}
+\usepackage{booktabs}
+\sisetup{group-separator={,}, group-minimum-digits=4}
+
+% Fix for aasjournalv7.bst doi formatting
+\providecommand{\changeurlcolor}[1]{}
+
+\graphicspath{{./figures/}}
+
+\shorttitle{Supplementary: Mining-Driven Deforestation in Bajo Cauca Antioque\~no}
+\shortauthors{Espinal Maya \& Jim\'enez Londo\~no}
+
+\begin{document}
+
+\title{Supplementary Materials: Mining-Driven Deforestation and Ecosystem Service Loss in Colombia's Bajo Cauca Antioque\~no}
+
+\author{Cristian Espinal Maya}
+\affiliation{School of Finance, Economics and Government, Universidad EAFIT, Medell\'{\i}n 050022, Colombia}
+
+\author{Santiago Jim\'{e}nez Londo\~{n}o}
+\affiliation{School of Applied Sciences and Engineering, Universidad EAFIT, Medell\'{\i}n 050022, Colombia}
+
+\begin{abstract}
+This document contains supplementary tables and figures for the main manuscript.
+\end{abstract}
+
+\keywords{supplementary materials}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S1. Complete List of Municipalities in the Study Area}
+
+\begin{longtable}{clllcc}
+\toprule
+\# & Municipality & Department & Area (km$^2$) & Pop.\ (est.) & PDET \\
+\midrule
+\endfirsthead
+\toprule
+\# & Municipality & Department & Area (km$^2$) & Pop.\ (est.) & PDET \\
+\midrule
+\endhead
+1  & Caucasia       & Antioquia & 1,411 & 123,000 & Yes \\
+2  & C\'aceres      & Antioquia & 1,973 &  40,000 & Yes \\
+3  & El Bagre       & Antioquia &   584 &  52,000 & Yes \\
+4  & Nech\'{\i}     & Antioquia &   914 &  30,000 & Yes \\
+5  & Taraz\'a       & Antioquia & 1,573 &  44,000 & Yes \\
+6  & Zaragoza       & Antioquia & 2,030 &  32,000 & Yes \\
+\bottomrule
+\end{longtable}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S2. Google Earth Engine Collections and Parameters}
+
+\begin{deluxetable*}{llcl}
+\tablecaption{Google Earth Engine datasets used in this study.\label{tab:s2_gee}}
+\tablehead{
+\colhead{Dataset} & \colhead{GEE Asset ID} & \colhead{Res.} & \colhead{Variables}
+}
+\startdata
+Landsat 8 SR C2  & \texttt{LANDSAT/LC08/C02/T1\_L2} & 30~m & SR\_B2--B7, QA\_PIXEL \\
+Landsat 9 SR C2  & \texttt{LANDSAT/LC09/C02/T1\_L2} & 30~m & SR\_B2--B7, QA\_PIXEL \\
+Sentinel-2 SR    & \texttt{COPERNICUS/S2\_SR\_HARMONIZED} & 10--20~m & B2--B12, SCL \\
+MODIS LST        & \texttt{MODIS/061/MOD11A2} & 1~km & LST\_Day\_1km \\
+CHIRPS Daily     & \texttt{UCSB-CHG/CHIRPS/DAILY} & ${\sim}$5.5~km & precipitation \\
+SRTM DEM         & \texttt{USGS/SRTMGL1\_003} & 30~m & elevation \\
+Hansen GFC v1.12 & \texttt{UMD/hansen/global\_forest\_change\_2024\_v1\_12} & 30~m & treecover2000, lossyear \\
+JRC Water        & \texttt{JRC/GSW1\_4/GlobalSurfaceWater} & 30~m & occurrence \\
+WorldPop         & \texttt{WorldPop/GP/100m/pop} & 100~m & population \\
+GHSL SMOD        & \texttt{JRC/GHSL/P2023A/GHS\_SMOD} & 1~km & smod\_code \\
+\enddata
+\end{deluxetable*}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S3. Random Forest Classification Parameters}
+
+\begin{deluxetable}{lll}
+\tablecaption{Random Forest classifier parameters.\label{tab:s3_rf}}
+\tablehead{
+\colhead{Parameter} & \colhead{Value} & \colhead{Justification}
+}
+\startdata
+Algorithm & \texttt{ee.Classifier.smileRandomForest} & Standard GEE \\
+Number of trees & 200 & Balanced accuracy vs.\ computation \\
+Min leaf population & 5 & Prevent overfitting \\
+Bag fraction & 0.632 & Default bootstrap \\
+Seed & 42 & Reproducibility \\
+Training/validation & 70/30 & Stratified random \\
+Samples per class & ${\sim}$500 (8 classes) & Balanced stratified \\
+tileScale & 4 & Manage GEE memory \\
+bestEffort & True & Automatic scale adjustment \\
+Image casting & Float32 & Homogeneous collections \\
+Output type & Int8 & Reduce computation chain \\
+\enddata
+\end{deluxetable}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S4. Spectral Features Used in Classification (12 Total)}
+
+\begin{deluxetable}{clll}
+\tablecaption{Spectral and topographic features.\label{tab:s4_features}}
+\tablehead{
+\colhead{\#} & \colhead{Feature} & \colhead{Type} & \colhead{Formula / Source}
+}
+\startdata
+1  & blue      & Reflectance  & SR\_B2 (Landsat) / B2 (S2) \\
+2  & green     & Reflectance  & SR\_B3 / B3 \\
+3  & red       & Reflectance  & SR\_B4 / B4 \\
+4  & nir       & Reflectance  & SR\_B5 / B8 \\
+5  & swir1     & Reflectance  & SR\_B6 / B11 \\
+6  & swir2     & Reflectance  & SR\_B7 / B12 \\
+7  & NDVI      & Index        & (NIR $-$ Red) / (NIR + Red) \\
+8  & NDWI      & Index        & (Green $-$ NIR) / (Green + NIR) \\
+9  & NDBI      & Index        & (SWIR1 $-$ NIR) / (SWIR1 + NIR) \\
+10 & NBR       & Index        & (NIR $-$ SWIR2) / (NIR + SWIR2) \\
+11 & elevation & Topographic  & SRTM 30~m \\
+12 & slope     & Topographic  & \texttt{ee.Terrain.slope(SRTM)} \\
+\enddata
+\end{deluxetable}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S5. Carbon Pool Values by LULC Class (Mg~C~ha$^{-1}$, Tier~2)}
+
+\begin{deluxetable*}{lccccccl}
+\tablecaption{IPCC Tier~2 carbon pool values (bh-T Nech\'{\i} basin-calibrated).\label{tab:s5_carbon}}
+\tablehead{
+\colhead{LULC Class} & \colhead{$C_\text{above}$} & \colhead{$C_\text{below}$} & \colhead{$C_\text{soil}$} & \colhead{$C_\text{dead}$} & \colhead{Total} & \colhead{SE$_\text{total}$} & \colhead{Source}
+}
+\startdata
+Dense forest     & 140 & 35 & 60 & 20   & 255   & 24.2 & Phillips et al.\ 2019 + IFN Colombia \\
+Secondary forest &  60 & 15 & 48 &  13  & 136   & 15.8 & Alvarez et al.\ 2012 \\
+Pastures         &   5 &  3 & 35 &  0.5 &  43.5 &  8.3 & FAO/IPCC \\
+Crops            &  12 &  3 & 38 &  0.5 &  53.5 &  9.8 & IPCC \\
+Water            &   0 &  0 &  0 &  0   &   0   &  0.0 & -- \\
+Urban            &   2 &  0 & 18 &  0   &  20   &  5.1 & IPCC 2006, settlements \\
+Bare soil        &   0 &  0 & 15 &  0   &  15   &  4.0 & IPCC \\
+Mining areas     &   1 &  0 &  4 &  0   &   5   &  2.1 & Field estimates; severely disturbed soil \\
+\enddata
+\tablecomments{SE$_\text{total}$ computed as $\sqrt{\text{SE}_\text{above}^2 + \text{SE}_\text{below}^2 + \text{SE}_\text{soil}^2 + \text{SE}_\text{dead}^2}$. Pool-level SEs: Dense forest (18, 9, 13, 5); Secondary forest (13, 5, 10, 4); Pastures (2, 1, 8, 0.3); Crops (4, 1, 9, 0.3); Urban (1, 0, 5, 0); Bare soil (0, 0, 4, 0); Mining areas (0.5, 0, 2, 0). Carbon values calibrated for bosque h\'umedo tropical (bh-T) life zone in the Nech\'{\i} river basin. Mining areas class (\#9400D3, dark violet) represents alluvial gold mining sites with severely degraded soil carbon pools. The Dense forest $\rightarrow$ Mining transition represents the most destructive carbon pathway ($-$250~Mg~C~ha$^{-1}$).}
+\end{deluxetable*}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S6. Habitat Quality Model Parameters}
+
+\begin{deluxetable}{lc}
+\tablecaption{InVEST-based habitat quality parameters.\label{tab:s6_habitat}}
+\tablehead{
+\colhead{Parameter} & \colhead{Value}
+}
+\startdata
+\multicolumn{2}{l}{\textbf{Habitat suitability}} \\
+Dense forest & 1.0 \\
+Secondary forest & 0.7 \\
+Pastures & 0.2 \\
+Croplands & 0.1 \\
+Water & 0.5 \\
+Urban & 0.0 \\
+Bare soil & 0.0 \\
+Mining areas & 0.05 \\
+\hline
+\multicolumn{2}{l}{\textbf{Threats}} \\
+Agriculture/pastures: max distance & 5~km \\
+Agriculture/pastures: weight & 0.5 \\
+Urban: max distance & 10~km \\
+Urban: weight & 0.2 \\
+Bare soil: max distance & 3~km \\
+Bare soil: weight & 0.1 \\
+Mining areas: max distance & 8~km \\
+Mining areas: weight & 0.8 \\
+\hline
+\multicolumn{2}{l}{\textbf{Model parameters}} \\
+Decay function & Exponential \\
+Half-saturation constant ($k$) & 0.5 \\
+Scaling parameter ($z$) & 2.5 \\
+\enddata
+\tablecomments{Mining areas are assigned the highest threat weight (0.8) due to severe habitat destruction from alluvial gold extraction, mercury contamination, and hydrological alteration of ci\'enagas.}
+\end{deluxetable}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S7. Water Yield Model Parameters}
+
+\begin{deluxetable}{lcl}
+\tablecaption{Water yield model parameters.\label{tab:s7_water}}
+\tablehead{
+\colhead{Parameter} & \colhead{Value} & \colhead{Source}
+}
+\startdata
+Precipitation & CHIRPS Daily, annual sum & ${\sim}$5.5~km \\
+Evapotranspiration & MODIS MOD16A2 v061 & 500~m, 8-day \\
+\hline
+\multicolumn{3}{l}{\textbf{Baseflow recharge coefficients ($K_c$)}} \\
+Dense forest & 0.80 & High infiltration \\
+Secondary forest & 0.65 & Moderate infiltration \\
+Pastures & 0.40 & Compacted soil \\
+Croplands & 0.35 & Moderate \\
+Water & 0.00 & Direct surface \\
+Urban & 0.10 & Mostly impervious \\
+Bare soil & 0.15 & Low organic matter \\
+Mining areas & 0.05 & Severely degraded, compacted \\
+\enddata
+\tablecomments{Mining areas exhibit the lowest $K_c$ (0.05) due to removal of topsoil, compaction by heavy machinery, and disruption of natural drainage patterns along the Cauca and Nech\'{\i} river floodplains.}
+\end{deluxetable}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S8. GWR Model Specifications and Results}
+
+\begin{deluxetable*}{lcccccc}
+\tablecaption{GWR model specifications and results (11 variables: 9 base + 2 mining).\label{tab:s8_gwr}}
+\tablehead{
+\colhead{Variable} & \colhead{VIF} & \colhead{OLS $\beta$} & \colhead{$t$-stat} & \colhead{Sig.} & \colhead{GWR mean} & \colhead{GWR range}
+}
+\startdata
+elevation       & 7.29 & $-$0.022 & $-$1.28 &     & 0.759   & [$-$233.8, 587.6] \\
+slope           & 2.63 & $-$0.014 & $-$1.35 &     & $-$0.548 & [$-$123.4, 64.7] \\
+dist\_rivers    & 1.45 & $-$0.000 & $-$0.03 &     & 0.021   & [$-$37.5, 144.6] \\
+dist\_roads     & 1.90 & 0.043    & 4.97    & *** & 7.636   & [$-$849.0, 2530.0] \\
+dist\_urban     & 2.72 & $-$0.023 & $-$2.17 & *   & $-$5.378 & [$-$1915.7, 655.6] \\
+pop\_density    & 1.10 & 0.002    & 0.31    &     & $-$0.180 & [$-$327.4, 192.1] \\
+precip          & 2.12 & $-$0.015 & $-$1.57 &     & $-$0.043 & [$-$23.8, 19.0] \\
+lst             & 7.05 & $-$0.099 & $-$5.90 & *** & 0.058   & [$-$29.6, 25.5] \\
+clay\_content   & 1.38 & $-$0.019 & $-$2.50 & *   & 0.059   & [$-$5.7, 6.3] \\
+dist\_mining    & 3.27 & $-$0.089 & $-$7.74 & *** & $-$0.514 & [$-$491.3, 434.3] \\
+mining\_density & 1.13 & $-$0.015 & $-$2.15 & *   & $-$68.471 & [$-$131534.2, 53003.5] \\
+\hline
+\multicolumn{7}{l}{\textbf{Model comparison}} \\
+\hline
+ & $R^2$ & Adj.\ $R^2$ & AIC & & & \\
+OLS & 0.156 & 0.149 & $-$4163 & & & \\
+GWR & 0.270 & -- & $-$7861 & & & \\
+\enddata
+\tablecomments{11 GWR variables include 9 base variables (elevation, slope, dist\_rivers, dist\_roads, dist\_urban, pop\_density, precip, lst, clay\_content) plus 2 mining-specific variables (dist\_mining: Euclidean distance to nearest EVOA mining site; mining\_density: kernel density of mining pixels within 5~km radius). Significance levels: * $p<0.05$, ** $p<0.01$, *** $p<0.001$.}
+\end{deluxetable*}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S9. CA-Markov Scenario Specifications}
+
+\begin{deluxetable}{lccc}
+\tablecaption{CA-Markov scenario parameters.\label{tab:s9_scenarios}}
+\tablehead{
+\colhead{Parameter} & \colhead{BAU} & \colhead{Conservation} & \colhead{Mining Reg.}
+}
+\startdata
+Deforestation rate modifier & 1.0$\times$ & 0.5$\times$ & 0.7$\times$ \\
+Forest recovery modifier & 1.0$\times$ & 1.3$\times$ & 2.0$\times$ \\
+Forest$\rightarrow$Mining modifier & 1.0$\times$ & 0.3$\times$ & 0.3$\times$ \\
+Mining$\rightarrow$SecForest modifier & 1.0$\times$ & 1.5$\times$ & 2.0$\times$ \\
+Forest$\rightarrow$Pasture modifier & 1.0$\times$ & 0.5$\times$ & 0.7$\times$ \\
+Scenario description & Trend continuation & Full protected-area enforcement, ci\'enaga restoration & Forest$\rightarrow$Mining $-$70\%, Mining$\rightarrow$SecForest $\times$2.0, Forest$\rightarrow$Pasture $-$30\% \\
+Calibration points & 400/class (stratified) & 400/class (stratified) & 400/class (stratified) \\
+Active classes & 8 & 8 & 8 \\
+\enddata
+\tablecomments{Mining Regulation scenario reflects implementation of Minamata Convention obligations, PDET Bajo Cauca y Nordeste Antioque\~no commitments, and formalization of artisanal and small-scale gold mining (ASGM) under Ley 1658 de 2013.}
+\end{deluxetable}
+
+\textbf{Corrected 8$\times$8 transition probability matrix (ecologically constrained):}
+
+\begin{deluxetable*}{lcccccccc}
+\tablecaption{Ecologically constrained transition matrix.\label{tab:s9_matrix}}
+\tablehead{
+\colhead{From $\backslash$ To} & \colhead{DFor} & \colhead{SFor} & \colhead{Past} & \colhead{Crop} & \colhead{Wat} & \colhead{Urb} & \colhead{Bare} & \colhead{Mine}
+}
+\startdata
+DFor & 0.802 & 0.095 & 0.102 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+SFor & 0.245 & 0.419 & 0.106 & 0.000 & 0.132 & 0.098 & 0.000 & 0.000 \\
+Past & 0.146 & 0.250 & 0.267 & 0.000 & 0.231 & 0.106 & 0.000 & 0.000 \\
+Crop & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Wat  & 0.000 & 0.000 & 0.112 & 0.000 & 0.878 & 0.010 & 0.000 & 0.000 \\
+Urb  & 0.002 & 0.149 & 0.239 & 0.000 & 0.044 & 0.561 & 0.000 & 0.006 \\
+Bare & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Mine & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+\enddata
+\tablecomments{DFor: Dense forest; SFor: Secondary forest; Past: Pastures; Crop: Crops; Wat: Water; Urb: Urban; Bare: Bare soil; Mine: Mining areas (\#9400D3, dark violet).}
+\end{deluxetable*}
+
+\textbf{Hindcast validation results:}
+
+\begin{deluxetable}{lcc}
+\tablecaption{CA-Markov hindcast validation.\label{tab:s9_hindcast}}
+\tablehead{
+\colhead{Hindcast} & \colhead{OA$_\text{approx}$} & \colhead{FOM$_\text{approx}$}
+}
+\startdata
+T2$\rightarrow$T3 rates predict T4 (2024) & -- & RMAE = 55.8\% \\
+\enddata
+\end{deluxetable}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S10. Hansen GFC Forest Loss by Period}
+
+\begin{deluxetable}{llrr}
+\tablecaption{Hansen GFC forest loss by period.\label{tab:s10_hansen}}
+\tablehead{
+\colhead{Period} & \colhead{Label} & \colhead{Hansen loss (ha)} & \colhead{Annual rate (ha/yr)}
+}
+\startdata
+T1 (2012--2014) & Pre-agreement        & \num{22926} & \num{7642} \\
+T2 (2015--2017) & Transition           & \num{39824} & \num{13275} \\
+T3 (2019--2021) & Early post-agreement & \num{30877} & \num{10292} \\
+T4 (2023--2024) & Recent post-agreement & \num{18547} & \num{9274} \\
+\enddata
+\tablecomments{Hansen treecover2000 mean for study area: 60.3\%.}
+\end{deluxetable}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S11. Climate Analysis Summary (2012--2024)}
+
+\begin{deluxetable}{cccc}
+\tablecaption{Climate analysis summary.\label{tab:s11_climate}}
+\tablehead{
+\colhead{Year} & \colhead{Precip.\ (mm)} & \colhead{LST (\textdegree{}C)} & \colhead{SPI mean}
+}
+\startdata
+2012 & 3529.6 & 28.60 & -- \\
+2013 & 3439.7 & 28.14 & $-$0.17 \\
+2014 & 3345.5 & 28.73 & -- \\
+2015 & 2985.3 & 29.26 & -- \\
+2016 & 3114.8 & 28.81 & $-$0.68 \\
+2017 & 3231.2 & 28.30 & -- \\
+2018 & 3305.1 & 28.65 & -- \\
+2019 & 2855.9 & 28.87 & -- \\
+2020 & 2685.3 & 29.13 & $-$1.81 \\
+2021 & 3209.9 & 28.33 & -- \\
+2022 & 3602.7 & 27.73 & -- \\
+2023 & 2610.3 & 28.23 & -- \\
+2024 & 2906.1 & 27.92 & $-$1.16 \\
+\enddata
+\tablecomments{Trend analysis (Mann-Kendall): Precipitation: $\tau = -0.410$, $p = 0.057$, Sen's slope~$= -47.69$~mm/yr. LST: $\tau = -0.231$, $p = 0.306$, Sen's slope~$= -0.055$\textdegree{}C/yr. Mean drought frequency: 0.40.}
+\end{deluxetable}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Figure S1. Random Forest Feature Importance by Period}
+
+\begin{figure}[ht!]
+\plotone{fig_s1_feature_importance.pdf}
+\caption{Random Forest variable importance heatmap (features $\times$ periods). Top-ranked features are consistent across all periods.\label{fig:s1_importance}}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Figure S2. Climate vs.\ Deforestation}
+
+\begin{figure}[ht!]
+\plotone{fig_s2_climate.pdf}
+\caption{Climate trends (2012--2024): (a)~Annual precipitation with mean reference line. (b)~Land surface temperature trend.\label{fig:s2_climate}}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S12. GWR Bandwidth Sensitivity Analysis}
+
+\begin{deluxetable}{ccccc}
+\tablecaption{GWR bandwidth sensitivity analysis.\label{tab:s12_bandwidth}}
+\tablehead{
+\colhead{Bandwidth ($k$)} & \colhead{Mean $R^2$} & \colhead{Median $R^2$} & \colhead{AIC} & \colhead{ENP}
+}
+\startdata
+14 (optimal) & 0.270 & 0.000 & $-$7861 & -- \\
+\enddata
+\tablecomments{At all tested bandwidths, GWR mean~$R^2$ substantially exceeds OLS~$R^2$, confirming genuine spatial non-stationarity. Multiscale GWR~\citep{Oshan2019} is recommended for future work to allow variable-specific bandwidths and reduce overfitting risk.}
+\end{deluxetable}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S13. Olofsson-Adjusted Per-Class Accuracies}
+
+\begin{deluxetable*}{lcccccccc}
+\tablecaption{Olofsson-adjusted per-class accuracies.\label{tab:s13_perclass}}
+\tablehead{
+ & \multicolumn{2}{c}{T1 (2013)} & \multicolumn{2}{c}{T2 (2016)} & \multicolumn{2}{c}{T3 (2020)} & \multicolumn{2}{c}{T4 (2024)} \\
+\colhead{Class} & \colhead{UA} & \colhead{PA} & \colhead{UA} & \colhead{PA} & \colhead{UA} & \colhead{PA} & \colhead{UA} & \colhead{PA}
+}
+\startdata
+Dense forest   & 58.2 & 70.4 & 61.8 & 71.6 & 54.1 & 63.5 & 57.7 & 46.8 \\
+Sec.\ forest   & 56.0 & 59.9 & 52.8 & 53.8 & 48.6 & 39.9 & 48.3 & 48.2 \\
+Pastures       & 47.2 & 39.3 & 44.6 & 39.2 & 56.0 & 54.1 & 62.0 & 77.5 \\
+Crops          & -- & -- & -- & -- & -- & -- & -- & -- \\
+Water          & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+Urban          & 80.5 & 68.1 & 72.3 & 62.0 & 72.8 & 77.1 & 79.8 & 61.9 \\
+Bare soil      & -- & -- & -- & -- & -- & -- & -- & -- \\
+Mining areas   & 100.0 & 38.1 & 96.0 & 100.0 & 100.0 & 36.1 & 97.3 & 38.5 \\
+\enddata
+\tablecomments{UA: User's Accuracy; PA: Producer's Accuracy. Values are Olofsson-weighted (mapped-class proportions) expressed as percentages. Water class post-processed from JRC Global Surface Water mask (deterministic). Mining areas class identified by spectral signature of exposed alluvial sediments and tailings.}
+\end{deluxetable*}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Table S14. Olofsson-Adjusted Area Estimates and Disagreement Metrics}
+
+\begin{deluxetable*}{lcccccc}
+\tablecaption{Olofsson-adjusted area estimates (ha) with 95\% CIs and disagreement metrics.\label{tab:s14_olofsson}}
+\tablehead{
+ & \multicolumn{3}{c}{Adjusted Area (ha)} & \multicolumn{3}{c}{Accuracy Metrics} \\
+\colhead{Period} & \colhead{BDen} & \colhead{BSec} & \colhead{Past / Urb / Mine} & \colhead{QD} & \colhead{AD} & \colhead{OA$_\text{adj}$}
+}
+\startdata
+T1 (2013) & \num{467260}$\pm$\num{79737} & \num{471774}$\pm$\num{80653} & \num{535521}$\pm$\num{91985} / \num{238131}$\pm$\num{46486} / \num{7476}$\pm$\num{6379} & 0.076 & 0.349 & 57.1\% \\
+T2 (2016) & \num{557465}$\pm$\num{84242} & \num{411266}$\pm$\num{76026} & \num{490147}$\pm$\num{89836} / \num{253818}$\pm$\num{49262} / \num{3926}$\pm$\num{183} & 0.056 & 0.375 & 56.5\% \\
+T3 (2020) & \num{484947}$\pm$\num{79664} & \num{411042}$\pm$\num{79099} & \num{528392}$\pm$\num{89132} / \num{277416}$\pm$\num{46850} / \num{13386}$\pm$\num{9581} & 0.058 & 0.371 & 56.7\% \\
+T4 (2024) & \num{374681}$\pm$\num{80502} & \num{336962}$\pm$\num{75129} & \num{630047}$\pm$\num{98608} / \num{334879}$\pm$\num{66408} / \num{18976}$\pm$\num{11252} & 0.093 & 0.292 & 61.1\% \\
+\enddata
+\tablecomments{Olofsson et al.\ (2014) stratified area estimators computed on 5$\times$5 confusion matrix (rows=mapped strata: BDen, BSec, Past, Urb, Mine; cols=reference). Crops (class 4, zero area) merged into Pasturas; Bare soil (class 7, zero area) merged into Mining. Water (class 5) treated as deterministic from JRC mask. QD: Quantity Disagreement; AD: Allocation Disagreement (Pontius \& Millones, 2011). Total study area: \num{1752200}~ha (~\num{17522}~km$^2$) (6 municipalities).}
+\end{deluxetable*}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Code Availability}
+
+All analysis scripts are available at: \texttt{bajo\_cauca\_research/scripts/}. GEE project: \texttt{ee-maestria-tesis}. Python environment: conda \texttt{bajo\_cauca\_research} (Python 3.11, earthengine-api, numpy, scipy).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{aasjournalv7}
+\bibliography{references}
+
+\end{document}

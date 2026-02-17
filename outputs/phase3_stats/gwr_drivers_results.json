@@ -1,0 +1,175 @@
+{
+  "vif": {
+    "elevation": 7.29,
+    "slope": 2.63,
+    "dist_rivers": 1.45,
+    "dist_roads": 1.9,
+    "dist_urban": 2.72,
+    "pop_density": 1.1,
+    "precip_annual": 2.12,
+    "lst_mean": 7.05,
+    "clay_content": 1.38,
+    "dist_mining": 3.27,
+    "mining_density": 1.13
+  },
+  "ols": {
+    "r2": 0.1555511909339672,
+    "adj_r2": 0.14922357724205537,
+    "aic": -4163.0116496884875,
+    "n": 1480,
+    "coefficients": {
+      "intercept": 0.075676,
+      "elevation": -0.021834,
+      "slope": -0.013938,
+      "dist_rivers": -0.000244,
+      "dist_roads": 0.043403,
+      "dist_urban": -0.022724,
+      "pop_density": 0.002041,
+      "precip_annual": -0.014537,
+      "lst_mean": -0.099445,
+      "clay_content": -0.018685,
+      "dist_mining": -0.088746,
+      "mining_density": -0.014513
+    },
+    "t_statistics": {
+      "intercept": 11.9301,
+      "elevation": -1.275,
+      "slope": -1.354,
+      "dist_rivers": -0.0319,
+      "dist_roads": 4.9669,
+      "dist_urban": -2.172,
+      "pop_density": 0.3062,
+      "precip_annual": -1.5738,
+      "lst_mean": -5.9026,
+      "clay_content": -2.5048,
+      "dist_mining": -7.7393,
+      "mining_density": -2.1508
+    }
+  },
+  "gwr": {
+    "bandwidth": 14,
+    "mean_r2": 0.2697759320801628,
+    "median_r2": 0.0,
+    "aic": -7860.999646684866,
+    "summary": {
+      "intercept": {
+        "mean": -4.517184,
+        "median": 0.0,
+        "std": 396.070879,
+        "min": -12610.60937,
+        "max": 5662.015437,
+        "pct_positive": 15.0,
+        "pct_negative": 16.2
+      },
+      "elevation": {
+        "mean": 0.758927,
+        "median": 0.0,
+        "std": 35.163173,
+        "min": -233.765731,
+        "max": 587.575236,
+        "pct_positive": 14.3,
+        "pct_negative": 16.9
+      },
+      "slope": {
+        "mean": -0.547749,
+        "median": 0.0,
+        "std": 8.852672,
+        "min": -123.429671,
+        "max": 64.739441,
+        "pct_positive": 18.0,
+        "pct_negative": 13.2
+      },
+      "dist_rivers": {
+        "mean": 0.020849,
+        "median": 0.0,
+        "std": 4.813438,
+        "min": -37.483089,
+        "max": 144.583352,
+        "pct_positive": 13.9,
+        "pct_negative": 17.3
+      },
+      "dist_roads": {
+        "mean": 7.636027,
+        "median": 0.0,
+        "std": 129.079594,
+        "min": -849.01653,
+        "max": 2530.035224,
+        "pct_positive": 15.9,
+        "pct_negative": 15.3
+      },
+      "dist_urban": {
+        "mean": -5.377688,
+        "median": 0.0,
+        "std": 98.207526,
+        "min": -1915.741212,
+        "max": 655.643608,
+        "pct_positive": 16.3,
+        "pct_negative": 14.9
+      },
+      "pop_density": {
+        "mean": -0.179606,
+        "median": 0.0,
+        "std": 13.126195,
+        "min": -327.427316,
+        "max": 192.057916,
+        "pct_positive": 14.2,
+        "pct_negative": 17.0
+      },
+      "precip_annual": {
+        "mean": -0.042783,
+        "median": 0.0,
+        "std": 1.971116,
+        "min": -23.810821,
+        "max": 19.03482,
+        "pct_positive": 15.0,
+        "pct_negative": 16.2
+      },
+      "lst_mean": {
+        "mean": 0.057574,
+        "median": 0.0,
+        "std": 2.100882,
+        "min": -29.608756,
+        "max": 25.451917,
+        "pct_positive": 16.2,
+        "pct_negative": 15.0
+      },
+      "clay_content": {
+        "mean": 0.059364,
+        "median": 0.0,
+        "std": 0.537961,
+        "min": -5.715858,
+        "max": 6.340563,
+        "pct_positive": 15.9,
+        "pct_negative": 15.3
+      },
+      "dist_mining": {
+        "mean": -0.514106,
+        "median": 0.0,
+        "std": 32.061013,
+        "min": -491.292128,
+        "max": 434.305228,
+        "pct_positive": 15.9,
+        "pct_negative": 15.3
+      },
+      "mining_density": {
+        "mean": -68.470747,
+        "median": 0.0,
+        "std": 4036.042856,
+        "min": -131534.175887,
+        "max": 53003.467736,
+        "pct_positive": 15.4,
+        "pct_negative": 15.8
+      }
+    }
+  },
+  "comparison": {
+    "ols_r2": 0.1555511909339672,
+    "ols_adj_r2": 0.14922357724205537,
+    "ols_aic": -4163.0116496884875,
+    "gwr_mean_r2": 0.2697759320801628,
+    "gwr_aic": -7860.999646684866,
+    "r2_improvement": 0.1142,
+    "aic_improvement": 3697.99,
+    "gwr_preferred": true
+  }
+}

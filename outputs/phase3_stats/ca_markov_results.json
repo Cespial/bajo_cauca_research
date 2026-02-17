@@ -1,0 +1,336 @@
+{
+  "transition_matrix": [
+    [
+      0.8021201413427562,
+      0.09540636042402827,
+      0.10247349823321555,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.24528301886792453,
+      0.4188679245283019,
+      0.10566037735849057,
+      0.0,
+      0.1320754716981132,
+      0.09811320754716982,
+      0.0,
+      0.0
+    ],
+    [
+      0.145578231292517,
+      0.2503401360544218,
+      0.26666666666666666,
+      0.0,
+      0.23129251700680273,
+      0.10612244897959183,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.11224489795918367,
+      0.0,
+      0.8775510204081632,
+      0.01020408163265306,
+      0.0,
+      0.0
+    ],
+    [
+      0.0019083969465648854,
+      0.14885496183206107,
+      0.2385496183206107,
+      0.0,
+      0.04389312977099236,
+      0.5610687022900763,
+      0.0,
+      0.0057251908396946565
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "areas_2024": {
+    "BDen": 400,
+    "BSec": 400,
+    "Past": 400,
+    "Cult": 0,
+    "Agua": 400,
+    "Urb": 400,
+    "Suel": 0,
+    "Mine": 3
+  },
+  "BAU_2030": {
+    "BDen": {
+      "pct": 23.86,
+      "change_pct": 19.49
+    },
+    "BSec": {
+      "pct": 18.24,
+      "change_pct": -8.65
+    },
+    "Past": {
+      "pct": 16.49,
+      "change_pct": -17.44
+    },
+    "Cult": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Agua": {
+      "pct": 25.66,
+      "change_pct": 28.48
+    },
+    "Urb": {
+      "pct": 15.49,
+      "change_pct": -22.45
+    },
+    "Suel": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Mine": {
+      "pct": 0.11,
+      "change_pct": -23.66
+    }
+  },
+  "BAU_2040": {
+    "BDen": {
+      "pct": 27.64,
+      "change_pct": 38.42
+    },
+    "BSec": {
+      "pct": 14.15,
+      "change_pct": -29.12
+    },
+    "Past": {
+      "pct": 14.42,
+      "change_pct": -27.77
+    },
+    "Cult": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Agua": {
+      "pct": 34.01,
+      "change_pct": 70.3
+    },
+    "Urb": {
+      "pct": 9.28,
+      "change_pct": -53.51
+    },
+    "Suel": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Mine": {
+      "pct": 0.06,
+      "change_pct": -59.71
+    }
+  },
+  "Conservation_2030": {
+    "BDen": {
+      "pct": 25.51,
+      "change_pct": 27.75
+    },
+    "BSec": {
+      "pct": 21.08,
+      "change_pct": 5.55
+    },
+    "Past": {
+      "pct": 14.31,
+      "change_pct": -28.37
+    },
+    "Cult": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Agua": {
+      "pct": 24.28,
+      "change_pct": 21.59
+    },
+    "Urb": {
+      "pct": 14.56,
+      "change_pct": -27.11
+    },
+    "Suel": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Mine": {
+      "pct": 0.11,
+      "change_pct": -23.66
+    }
+  },
+  "Conservation_2040": {
+    "BDen": {
+      "pct": 34.6,
+      "change_pct": 73.23
+    },
+    "BSec": {
+      "pct": 17.33,
+      "change_pct": -13.21
+    },
+    "Past": {
+      "pct": 11.08,
+      "change_pct": -44.53
+    },
+    "Cult": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Agua": {
+      "pct": 29.05,
+      "change_pct": 45.44
+    },
+    "Urb": {
+      "pct": 7.49,
+      "change_pct": -62.5
+    },
+    "Suel": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Mine": {
+      "pct": 0.05,
+      "change_pct": -66.08
+    }
+  },
+  "Mining Regulation_2030": {
+    "BDen": {
+      "pct": 24.53,
+      "change_pct": 22.84
+    },
+    "BSec": {
+      "pct": 18.58,
+      "change_pct": -6.98
+    },
+    "Past": {
+      "pct": 15.33,
+      "change_pct": -23.21
+    },
+    "Cult": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Agua": {
+      "pct": 25.74,
+      "change_pct": 28.91
+    },
+    "Urb": {
+      "pct": 15.55,
+      "change_pct": -22.13
+    },
+    "Suel": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Mine": {
+      "pct": 0.11,
+      "change_pct": -23.66
+    }
+  },
+  "Mining Regulation_2040": {
+    "BDen": {
+      "pct": 29.66,
+      "change_pct": 48.51
+    },
+    "BSec": {
+      "pct": 14.3,
+      "change_pct": -28.39
+    },
+    "Past": {
+      "pct": 12.9,
+      "change_pct": -35.39
+    },
+    "Cult": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Agua": {
+      "pct": 33.51,
+      "change_pct": 67.78
+    },
+    "Urb": {
+      "pct": 9.15,
+      "change_pct": -54.18
+    },
+    "Suel": {
+      "pct": 0.0,
+      "change_pct": 0.0
+    },
+    "Mine": {
+      "pct": 0.06,
+      "change_pct": -59.97
+    }
+  },
+  "validation": {
+    "method": "Hindcast 2016->2020 matrix, predict 2024",
+    "relative_MAE_pct": 55.76,
+    "by_class": {
+      "BDen": {
+        "observed": 400,
+        "simulated": 225.0
+      },
+      "BSec": {
+        "observed": 400,
+        "simulated": 201.0
+      },
+      "Past": {
+        "observed": 400,
+        "simulated": 817.0
+      },
+      "Cult": {
+        "observed": 0,
+        "simulated": 0.0
+      },
+      "Agua": {
+        "observed": 400,
+        "simulated": 219.0
+      },
+      "Urb": {
+        "observed": 400,
+        "simulated": 541.0
+      },
+      "Suel": {
+        "observed": 0,
+        "simulated": 0.0
+      },
+      "Mine": {
+        "observed": 3,
+        "simulated": 0.0
+      }
+    }
+  }
+}

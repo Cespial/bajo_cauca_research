@@ -1,0 +1,779 @@
+{
+  "T1_T2": {
+    "years": "2013-2016",
+    "years_between": 3,
+    "transitions": {
+      "1->1": {
+        "from": "Dense forest",
+        "to": "Dense forest",
+        "area_ha": 475144.1
+      },
+      "1->2": {
+        "from": "Dense forest",
+        "to": "Secondary forest",
+        "area_ha": 45199.7
+      },
+      "1->3": {
+        "from": "Dense forest",
+        "to": "Pastures",
+        "area_ha": 43942.3
+      },
+      "1->5": {
+        "from": "Dense forest",
+        "to": "Water",
+        "area_ha": 121.1
+      },
+      "1->6": {
+        "from": "Dense forest",
+        "to": "Urban",
+        "area_ha": 369.5
+      },
+      "1->8": {
+        "from": "Dense forest",
+        "to": "Mining areas",
+        "area_ha": 35.4
+      },
+      "2->1": {
+        "from": "Secondary forest",
+        "to": "Dense forest",
+        "area_ha": 81529.3
+      },
+      "2->2": {
+        "from": "Secondary forest",
+        "to": "Secondary forest",
+        "area_ha": 283858.2
+      },
+      "2->3": {
+        "from": "Secondary forest",
+        "to": "Pastures",
+        "area_ha": 111752.3
+      },
+      "2->5": {
+        "from": "Secondary forest",
+        "to": "Water",
+        "area_ha": 1168.4
+      },
+      "2->6": {
+        "from": "Secondary forest",
+        "to": "Urban",
+        "area_ha": 26508.3
+      },
+      "2->8": {
+        "from": "Secondary forest",
+        "to": "Mining areas",
+        "area_ha": 144.7
+      },
+      "3->1": {
+        "from": "Pastures",
+        "to": "Dense forest",
+        "area_ha": 88468.4
+      },
+      "3->2": {
+        "from": "Pastures",
+        "to": "Secondary forest",
+        "area_ha": 68872.6
+      },
+      "3->3": {
+        "from": "Pastures",
+        "to": "Pastures",
+        "area_ha": 231874.3
+      },
+      "3->5": {
+        "from": "Pastures",
+        "to": "Water",
+        "area_ha": 4873.9
+      },
+      "3->6": {
+        "from": "Pastures",
+        "to": "Urban",
+        "area_ha": 51775.0
+      },
+      "3->8": {
+        "from": "Pastures",
+        "to": "Mining areas",
+        "area_ha": 215.6
+      },
+      "5->1": {
+        "from": "Water",
+        "to": "Dense forest",
+        "area_ha": 87.0
+      },
+      "5->2": {
+        "from": "Water",
+        "to": "Secondary forest",
+        "area_ha": 1463.6
+      },
+      "5->3": {
+        "from": "Water",
+        "to": "Pastures",
+        "area_ha": 2275.5
+      },
+      "5->5": {
+        "from": "Water",
+        "to": "Water",
+        "area_ha": 18897.4
+      },
+      "5->6": {
+        "from": "Water",
+        "to": "Urban",
+        "area_ha": 1479.0
+      },
+      "5->8": {
+        "from": "Water",
+        "to": "Mining areas",
+        "area_ha": 290.3
+      },
+      "6->1": {
+        "from": "Urban",
+        "to": "Dense forest",
+        "area_ha": 582.7
+      },
+      "6->2": {
+        "from": "Urban",
+        "to": "Secondary forest",
+        "area_ha": 19792.4
+      },
+      "6->3": {
+        "from": "Urban",
+        "to": "Pastures",
+        "area_ha": 39799.3
+      },
+      "6->5": {
+        "from": "Urban",
+        "to": "Water",
+        "area_ha": 2736.1
+      },
+      "6->6": {
+        "from": "Urban",
+        "to": "Urban",
+        "area_ha": 136993.5
+      },
+      "6->8": {
+        "from": "Urban",
+        "to": "Mining areas",
+        "area_ha": 1488.3
+      },
+      "8->1": {
+        "from": "Mining areas",
+        "to": "Dense forest",
+        "area_ha": 14.8
+      },
+      "8->2": {
+        "from": "Mining areas",
+        "to": "Secondary forest",
+        "area_ha": 53.1
+      },
+      "8->3": {
+        "from": "Mining areas",
+        "to": "Pastures",
+        "area_ha": 146.8
+      },
+      "8->5": {
+        "from": "Mining areas",
+        "to": "Water",
+        "area_ha": 185.0
+      },
+      "8->6": {
+        "from": "Mining areas",
+        "to": "Urban",
+        "area_ha": 531.5
+      },
+      "8->8": {
+        "from": "Mining areas",
+        "to": "Mining areas",
+        "area_ha": 1915.0
+      }
+    },
+    "change_rates": {
+      "1": {
+        "name": "Dense forest",
+        "area_t1_ha": 564812.1,
+        "area_t2_ha": 645826.3,
+        "net_change_ha": 81014.2,
+        "pct_change": 14.34,
+        "annual_rate_pct": 4.468
+      },
+      "2": {
+        "name": "Secondary forest",
+        "area_t1_ha": 504961.2,
+        "area_t2_ha": 419239.6,
+        "net_change_ha": -85721.6,
+        "pct_change": -16.98,
+        "annual_rate_pct": -6.201
+      },
+      "3": {
+        "name": "Pastures",
+        "area_t1_ha": 446079.8,
+        "area_t2_ha": 429790.5,
+        "net_change_ha": -16289.3,
+        "pct_change": -3.65,
+        "annual_rate_pct": -1.24
+      },
+      "4": {
+        "name": "Crops",
+        "area_t1_ha": 0,
+        "area_t2_ha": 0,
+        "net_change_ha": 0,
+        "pct_change": 0,
+        "annual_rate_pct": 0
+      },
+      "5": {
+        "name": "Water",
+        "area_t1_ha": 24492.8,
+        "area_t2_ha": 27981.9,
+        "net_change_ha": 3489.1,
+        "pct_change": 14.25,
+        "annual_rate_pct": 4.439
+      },
+      "6": {
+        "name": "Urban",
+        "area_t1_ha": 201392.3,
+        "area_t2_ha": 217656.8,
+        "net_change_ha": 16264.5,
+        "pct_change": 8.08,
+        "annual_rate_pct": 2.589
+      },
+      "7": {
+        "name": "Bare soil",
+        "area_t1_ha": 0,
+        "area_t2_ha": 0,
+        "net_change_ha": 0,
+        "pct_change": 0,
+        "annual_rate_pct": 0
+      },
+      "8": {
+        "name": "Mining areas",
+        "area_t1_ha": 2846.2,
+        "area_t2_ha": 4089.3,
+        "net_change_ha": 1243.1,
+        "pct_change": 43.68,
+        "annual_rate_pct": 12.08
+      }
+    }
+  },
+  "T2_T3": {
+    "years": "2016-2020",
+    "years_between": 4,
+    "transitions": {
+      "1->1": {
+        "from": "Dense forest",
+        "to": "Dense forest",
+        "area_ha": 442635.3
+      },
+      "1->2": {
+        "from": "Dense forest",
+        "to": "Secondary forest",
+        "area_ha": 62174.7
+      },
+      "1->3": {
+        "from": "Dense forest",
+        "to": "Pastures",
+        "area_ha": 139447.0
+      },
+      "1->5": {
+        "from": "Dense forest",
+        "to": "Water",
+        "area_ha": 205.9
+      },
+      "1->6": {
+        "from": "Dense forest",
+        "to": "Urban",
+        "area_ha": 1318.1
+      },
+      "1->8": {
+        "from": "Dense forest",
+        "to": "Mining areas",
+        "area_ha": 45.3
+      },
+      "2->1": {
+        "from": "Secondary forest",
+        "to": "Dense forest",
+        "area_ha": 77292.2
+      },
+      "2->2": {
+        "from": "Secondary forest",
+        "to": "Secondary forest",
+        "area_ha": 201791.2
+      },
+      "2->3": {
+        "from": "Secondary forest",
+        "to": "Pastures",
+        "area_ha": 94116.3
+      },
+      "2->5": {
+        "from": "Secondary forest",
+        "to": "Water",
+        "area_ha": 2843.2
+      },
+      "2->6": {
+        "from": "Secondary forest",
+        "to": "Urban",
+        "area_ha": 42927.1
+      },
+      "2->8": {
+        "from": "Secondary forest",
+        "to": "Mining areas",
+        "area_ha": 269.7
+      },
+      "3->1": {
+        "from": "Pastures",
+        "to": "Dense forest",
+        "area_ha": 48941.7
+      },
+      "3->2": {
+        "from": "Pastures",
+        "to": "Secondary forest",
+        "area_ha": 57775.4
+      },
+      "3->3": {
+        "from": "Pastures",
+        "to": "Pastures",
+        "area_ha": 229017.5
+      },
+      "3->5": {
+        "from": "Pastures",
+        "to": "Water",
+        "area_ha": 3885.0
+      },
+      "3->6": {
+        "from": "Pastures",
+        "to": "Urban",
+        "area_ha": 89873.6
+      },
+      "3->8": {
+        "from": "Pastures",
+        "to": "Mining areas",
+        "area_ha": 317.0
+      },
+      "5->1": {
+        "from": "Water",
+        "to": "Dense forest",
+        "area_ha": 109.4
+      },
+      "5->2": {
+        "from": "Water",
+        "to": "Secondary forest",
+        "area_ha": 2814.6
+      },
+      "5->3": {
+        "from": "Water",
+        "to": "Pastures",
+        "area_ha": 1910.0
+      },
+      "5->5": {
+        "from": "Water",
+        "to": "Water",
+        "area_ha": 20499.7
+      },
+      "5->6": {
+        "from": "Water",
+        "to": "Urban",
+        "area_ha": 1618.9
+      },
+      "5->8": {
+        "from": "Water",
+        "to": "Mining areas",
+        "area_ha": 1029.3
+      },
+      "6->1": {
+        "from": "Urban",
+        "to": "Dense forest",
+        "area_ha": 412.8
+      },
+      "6->2": {
+        "from": "Urban",
+        "to": "Secondary forest",
+        "area_ha": 12424.9
+      },
+      "6->3": {
+        "from": "Urban",
+        "to": "Pastures",
+        "area_ha": 45639.6
+      },
+      "6->5": {
+        "from": "Urban",
+        "to": "Water",
+        "area_ha": 1641.6
+      },
+      "6->6": {
+        "from": "Urban",
+        "to": "Urban",
+        "area_ha": 156313.7
+      },
+      "6->8": {
+        "from": "Urban",
+        "to": "Mining areas",
+        "area_ha": 1224.3
+      },
+      "8->1": {
+        "from": "Mining areas",
+        "to": "Dense forest",
+        "area_ha": 11.8
+      },
+      "8->2": {
+        "from": "Mining areas",
+        "to": "Secondary forest",
+        "area_ha": 54.1
+      },
+      "8->3": {
+        "from": "Mining areas",
+        "to": "Pastures",
+        "area_ha": 116.2
+      },
+      "8->5": {
+        "from": "Mining areas",
+        "to": "Water",
+        "area_ha": 416.3
+      },
+      "8->6": {
+        "from": "Mining areas",
+        "to": "Urban",
+        "area_ha": 1541.5
+      },
+      "8->8": {
+        "from": "Mining areas",
+        "to": "Mining areas",
+        "area_ha": 1949.4
+      }
+    },
+    "change_rates": {
+      "1": {
+        "name": "Dense forest",
+        "area_t1_ha": 645826.3,
+        "area_t2_ha": 569403.2,
+        "net_change_ha": -76423.1,
+        "pct_change": -11.83,
+        "annual_rate_pct": -3.149
+      },
+      "2": {
+        "name": "Secondary forest",
+        "area_t1_ha": 419239.7,
+        "area_t2_ha": 337034.9,
+        "net_change_ha": -82204.8,
+        "pct_change": -19.61,
+        "annual_rate_pct": -5.456
+      },
+      "3": {
+        "name": "Pastures",
+        "area_t1_ha": 429810.2,
+        "area_t2_ha": 510246.6,
+        "net_change_ha": 80436.4,
+        "pct_change": 18.71,
+        "annual_rate_pct": 4.289
+      },
+      "4": {
+        "name": "Crops",
+        "area_t1_ha": 0,
+        "area_t2_ha": 0,
+        "net_change_ha": 0,
+        "pct_change": 0,
+        "annual_rate_pct": 0
+      },
+      "5": {
+        "name": "Water",
+        "area_t1_ha": 27981.9,
+        "area_t2_ha": 29491.7,
+        "net_change_ha": 1509.8,
+        "pct_change": 5.4,
+        "annual_rate_pct": 1.314
+      },
+      "6": {
+        "name": "Urban",
+        "area_t1_ha": 217656.9,
+        "area_t2_ha": 293592.9,
+        "net_change_ha": 75936.0,
+        "pct_change": 34.89,
+        "annual_rate_pct": 7.482
+      },
+      "7": {
+        "name": "Bare soil",
+        "area_t1_ha": 0,
+        "area_t2_ha": 0,
+        "net_change_ha": 0,
+        "pct_change": 0,
+        "annual_rate_pct": 0
+      },
+      "8": {
+        "name": "Mining areas",
+        "area_t1_ha": 4089.3,
+        "area_t2_ha": 4835.0,
+        "net_change_ha": 745.7,
+        "pct_change": 18.24,
+        "annual_rate_pct": 4.188
+      }
+    }
+  },
+  "T3_T4": {
+    "years": "2020-2024",
+    "years_between": 4,
+    "transitions": {
+      "1->1": {
+        "from": "Dense forest",
+        "to": "Dense forest",
+        "area_ha": 156861.2
+      },
+      "1->2": {
+        "from": "Dense forest",
+        "to": "Secondary forest",
+        "area_ha": 22077.7
+      },
+      "1->3": {
+        "from": "Dense forest",
+        "to": "Pastures",
+        "area_ha": 389065.6
+      },
+      "1->5": {
+        "from": "Dense forest",
+        "to": "Water",
+        "area_ha": 15.8
+      },
+      "1->6": {
+        "from": "Dense forest",
+        "to": "Urban",
+        "area_ha": 1280.3
+      },
+      "1->8": {
+        "from": "Dense forest",
+        "to": "Mining areas",
+        "area_ha": 117.4
+      },
+      "2->1": {
+        "from": "Secondary forest",
+        "to": "Dense forest",
+        "area_ha": 68692.1
+      },
+      "2->2": {
+        "from": "Secondary forest",
+        "to": "Secondary forest",
+        "area_ha": 157208.9
+      },
+      "2->3": {
+        "from": "Secondary forest",
+        "to": "Pastures",
+        "area_ha": 70579.7
+      },
+      "2->5": {
+        "from": "Secondary forest",
+        "to": "Water",
+        "area_ha": 5576.2
+      },
+      "2->6": {
+        "from": "Secondary forest",
+        "to": "Urban",
+        "area_ha": 34410.2
+      },
+      "2->8": {
+        "from": "Secondary forest",
+        "to": "Mining areas",
+        "area_ha": 571.9
+      },
+      "3->1": {
+        "from": "Pastures",
+        "to": "Dense forest",
+        "area_ha": 77234.8
+      },
+      "3->2": {
+        "from": "Pastures",
+        "to": "Secondary forest",
+        "area_ha": 84277.4
+      },
+      "3->3": {
+        "from": "Pastures",
+        "to": "Pastures",
+        "area_ha": 270377.5
+      },
+      "3->5": {
+        "from": "Pastures",
+        "to": "Water",
+        "area_ha": 17690.5
+      },
+      "3->6": {
+        "from": "Pastures",
+        "to": "Urban",
+        "area_ha": 60052.4
+      },
+      "3->8": {
+        "from": "Pastures",
+        "to": "Mining areas",
+        "area_ha": 665.4
+      },
+      "5->1": {
+        "from": "Water",
+        "to": "Dense forest",
+        "area_ha": 456.9
+      },
+      "5->2": {
+        "from": "Water",
+        "to": "Secondary forest",
+        "area_ha": 1005.0
+      },
+      "5->3": {
+        "from": "Water",
+        "to": "Pastures",
+        "area_ha": 1521.1
+      },
+      "5->5": {
+        "from": "Water",
+        "to": "Water",
+        "area_ha": 22970.6
+      },
+      "5->6": {
+        "from": "Water",
+        "to": "Urban",
+        "area_ha": 2129.6
+      },
+      "5->8": {
+        "from": "Water",
+        "to": "Mining areas",
+        "area_ha": 1408.4
+      },
+      "6->1": {
+        "from": "Urban",
+        "to": "Dense forest",
+        "area_ha": 513.2
+      },
+      "6->2": {
+        "from": "Urban",
+        "to": "Secondary forest",
+        "area_ha": 71718.8
+      },
+      "6->3": {
+        "from": "Urban",
+        "to": "Pastures",
+        "area_ha": 56441.5
+      },
+      "6->5": {
+        "from": "Urban",
+        "to": "Water",
+        "area_ha": 1977.3
+      },
+      "6->6": {
+        "from": "Urban",
+        "to": "Urban",
+        "area_ha": 160685.4
+      },
+      "6->8": {
+        "from": "Urban",
+        "to": "Mining areas",
+        "area_ha": 2256.7
+      },
+      "8->1": {
+        "from": "Mining areas",
+        "to": "Dense forest",
+        "area_ha": 31.1
+      },
+      "8->2": {
+        "from": "Mining areas",
+        "to": "Secondary forest",
+        "area_ha": 94.5
+      },
+      "8->3": {
+        "from": "Mining areas",
+        "to": "Pastures",
+        "area_ha": 40.3
+      },
+      "8->5": {
+        "from": "Mining areas",
+        "to": "Water",
+        "area_ha": 899.3
+      },
+      "8->6": {
+        "from": "Mining areas",
+        "to": "Urban",
+        "area_ha": 1292.3
+      },
+      "8->8": {
+        "from": "Mining areas",
+        "to": "Mining areas",
+        "area_ha": 2477.4
+      }
+    },
+    "change_rates": {
+      "1": {
+        "name": "Dense forest",
+        "area_t1_ha": 569418.0,
+        "area_t2_ha": 303789.3,
+        "net_change_ha": -265628.7,
+        "pct_change": -46.65,
+        "annual_rate_pct": -15.707
+      },
+      "2": {
+        "name": "Secondary forest",
+        "area_t1_ha": 337039.0,
+        "area_t2_ha": 336382.3,
+        "net_change_ha": -656.7,
+        "pct_change": -0.19,
+        "annual_rate_pct": -0.049
+      },
+      "3": {
+        "name": "Pastures",
+        "area_t1_ha": 510298.0,
+        "area_t2_ha": 788025.7,
+        "net_change_ha": 277727.7,
+        "pct_change": 54.42,
+        "annual_rate_pct": 10.863
+      },
+      "4": {
+        "name": "Crops",
+        "area_t1_ha": 0,
+        "area_t2_ha": 0,
+        "net_change_ha": 0,
+        "pct_change": 0,
+        "annual_rate_pct": 0
+      },
+      "5": {
+        "name": "Water",
+        "area_t1_ha": 29491.6,
+        "area_t2_ha": 49129.7,
+        "net_change_ha": 19638.1,
+        "pct_change": 66.59,
+        "annual_rate_pct": 12.759
+      },
+      "6": {
+        "name": "Urban",
+        "area_t1_ha": 293592.9,
+        "area_t2_ha": 259850.2,
+        "net_change_ha": -33742.7,
+        "pct_change": -11.49,
+        "annual_rate_pct": -3.052
+      },
+      "7": {
+        "name": "Bare soil",
+        "area_t1_ha": 0,
+        "area_t2_ha": 0,
+        "net_change_ha": 0,
+        "pct_change": 0,
+        "annual_rate_pct": 0
+      },
+      "8": {
+        "name": "Mining areas",
+        "area_t1_ha": 4834.9,
+        "area_t2_ha": 7497.2,
+        "net_change_ha": 2662.3,
+        "pct_change": 55.06,
+        "annual_rate_pct": 10.967
+      }
+    }
+  },
+  "hansen_gfc": {
+    "pre_acuerdo": {
+      "label": "T1: Pre-Agreement (active conflict)",
+      "loss_ha": 22926.1
+    },
+    "transicion": {
+      "label": "T2: Transition (post-ceasefire)",
+      "loss_ha": 39824.3
+    },
+    "post_acuerdo_1": {
+      "label": "T3: Early post-agreement",
+      "loss_ha": 30877.1
+    },
+    "post_acuerdo_2": {
+      "label": "T4: Recent post-agreement",
+      "loss_ha": 18547.2
+    }
+  },
+  "hansen_treecover2000": {
+    "treecover2000": 60.29979113367304
+  }
+}

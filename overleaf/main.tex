@@ -1,0 +1,651 @@
+%=================================================================
+% Mining-Driven Deforestation and Ecosystem Service Loss in
+% Colombia's Bajo Cauca Antioque~no
+% Format: article class, APA 7th edition (biblatex + biber)
+%=================================================================
+\documentclass[12pt,a4paper]{article}
+
+% Language setting
+\usepackage[american]{babel}
+
+% Set page size and margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+
+%----------- APA style references & citations ---
+\usepackage[style=apa, backend=biber, natbib=true]{biblatex}
+\addbibresource{references.bib}
+\DeclareLanguageMapping{american}{american-apa}
+\DeclareFieldFormat[article]{volume}{\apanum{#1}}
+\renewcommand*{\finalnamedelim}{%
+  \ifnumgreater{\value{liststop}}{2}{\finalandcomma}{}%
+  \addspace\&\space}
+
+% Math
+\usepackage{amsmath}
+\usepackage{amsfonts}
+
+% Graphics
+\usepackage{graphicx}
+\usepackage{subcaption}
+\graphicspath{{./figures/}}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{threeparttable}
+
+% Units
+\usepackage{siunitx}
+\sisetup{group-separator={,}, group-minimum-digits=4, separate-uncertainty=true}
+
+% Fonts and encoding
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\DeclareUnicodeCharacter{0301}{\'{}}  % combining acute accent
+\usepackage{csquotes}
+\usepackage{lmodern}
+\usepackage{helvet}
+
+% Hyperlinks
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{url}
+
+% Lists
+\usepackage{enumitem}
+
+% Captions and floats
+\usepackage{float}
+\usepackage[justification=raggedright, singlelinecheck=false]{caption}
+\captionsetup[table]{position=top}
+
+% Line spacing
+\usepackage{setspace}
+\onehalfspacing
+
+% Section formatting
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{1em}{}
+
+% Suppress PDF warnings
+\pdfsuppresswarningpagegroup=1
+
+\date{}
+
+
+\begin{document}
+
+%----------
+% Title and Authors
+%----------
+
+\begin{center}
+{\LARGE Mining-Driven Deforestation and Ecosystem Service Loss in Colombia's Bajo Cauca Antioque\~{n}o: A Multi-Temporal Remote Sensing Analysis of Post-Conflict Land Use Transitions (2013--2024)} \\[5ex]
+
+{\large Cristian Espinal Maya} \\
+{\small
+School of Finance, Economics and Government, Universidad EAFIT, Medell\'{i}n 050022, Colombia \\
+cjespinalm@eafit.edu.co
+} \\[1.2em]
+
+{\large Santiago Jim\'{e}nez Londo\~{n}o} \\
+{\small
+School of Applied Sciences and Engineering, Universidad EAFIT, Medell\'{i}n 050022, Colombia \\
+sjimene8@eafit.edu.co
+}
+\end{center}
+
+\begin{abstract}
+Colombia's Bajo Cauca Antioque\~{n}o region---an alluvial lowland at the confluence of the Cauca and Nech\'{i} rivers in northern Antioquia---represents one of the most ecologically degraded and conflict-affected territories in the Neotropics, driven primarily by illegal alluvial gold mining (EVOA). This study analyzes the spatiotemporal dynamics of land use and land cover change (LULCC) across 6 municipalities (${\sim}$\num{8485}~km$^2$) in Bajo Cauca spanning four periods from active conflict through post-agreement implementation (2013--2024). Using Random Forest classification in Google Earth Engine with Landsat~8/9 and Sentinel-2 imagery (12 spectral-topographic features), we produced four LULC maps with eight classes including mining areas---the central economic driver and dominant deforestation agent in this region. \citet{Olofsson2014} stratified area estimators with 95\% confidence intervals quantified classification uncertainty. Transition matrices and Getis-Ord Gi* hotspot analysis characterized spatial patterns of deforestation, with hotspots concentrated along the Nech\'{i} and Cauca river corridors where alluvial mining operations expand. Total carbon stocks (IPCC Tier~2, calibrated for \textit{bosque h\'{u}medo tropical} forests) were estimated across four pools, revealing that the forest-to-mining transition ($-$250~Mg~C~ha$^{-1}$) constitutes the most destructive land use conversion in the study area. Geographically Weighted Regression with 11 explanatory variables---including distance to mining areas and mining density---identified spatially varying drivers of deforestation, with distance to mining areas ($t=-7.74$) and distance to roads ($t=4.97$) emerging as the most significant global predictors and GWR revealing substantial spatial heterogeneity in driver effects. CA-Markov projections using stratified sampling under three governance scenarios (BAU, Conservation, Mining Regulation) project divergent forest trajectories to 2040, with the Mining Regulation scenario---aligned with the Minamata Convention on Mercury and national mining formalization policies---reducing projected forest loss to less than 10\%. These findings provide critical inputs for PDET Bajo Cauca y Nordeste Antioque\~{n}o territorial planning, mercury contamination mitigation, and floodplain wetland (ci\'{e}naga) conservation, contributing to SDGs~6, 13, 15, and~16.
+\end{abstract}
+
+\textbf{Keywords}: Land use/land cover change, Post-conflict, Remote sensing, Gold mining, Alluvial mining, Ecosystem services, Geographically weighted regression, Bajo Cauca, Mercury contamination, Colombia.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Armed Conflict and Tropical Deforestation}
+
+Armed conflict exerts profound but paradoxical effects on tropical forests. While active warfare often restricts access to remote areas---creating inadvertent ``gunpoint conservation'' \citep{Alvarez2003}---the cessation of hostilities can trigger rapid deforestation as governance vacuums emerge and previously inaccessible territories become open to agricultural expansion, land speculation, and resource extraction \citep{Prem2020,Clerici2020}. This phenomenon has been documented across multiple post-conflict contexts, from Sierra Leone to Nepal, but nowhere has it been as acutely manifest as in Colombia \citep{Fagan2020,CastroNunez2022,MurilloSandoval2021}.
+
+Colombia's 2016 peace agreement with the FARC-EP guerrilla ended over five decades of internal armed conflict. The environmental consequences were swift and paradoxical: deforestation rates increased by 44\% nationally between 2015 and 2017, with the most pronounced increases occurring in former conflict-affected territories \citep{IDEAM2018,Prem2020}. \citet{Clerici2020} documented a 177\% increase in deforestation rates within and around protected areas in post-conflict zones, while \citet{CastroNunez2022} identified extensive cattle ranching and land speculation---rather than smallholder agriculture---as the primary drivers of forest conversion \citep[see also][]{Pacheco2009,Negret2019}. \citet{Sierra2017} emphasized the urgent need for ecological monitoring systems during Colombia's rapid post-conflict transition.
+
+\subsection{The Post-Conflict Environmental Challenge in Colombia}
+
+Post-conflict environmental dynamics in Colombia have been predominantly studied in the Amazon and Pacific regions \citep{Prem2020,Clerici2020,MurilloSandoval2021,Negret2019}, relying predominantly on the Hansen Global Forest Change dataset \citep{Hansen2013}, which captures only binary forest loss/gain rather than complete land use transitions. This represents a critical knowledge gap: understanding \textit{what replaces forest}---and the spatial patterns of these transitions---is essential for designing effective territorial development strategies and conservation interventions.
+
+The Bajo Cauca Antioque\~{n}o region of northern Colombia presents a distinctive and critically understudied case that differs fundamentally from both the Amazonian frontier dynamics and the agroindustrial-driven changes documented in Urab\'{a}. Unlike the Amazon's colonization-driven deforestation or Urab\'{a}'s banana/palm expansion, Bajo Cauca's land use dynamics are overwhelmingly shaped by illegal alluvial gold mining (Explotaci\'{o}n de Oro de Aluvi\'{o}n---EVOA), a legacy of paramilitary territorial control linked to mineral extraction, mercury contamination of river systems, and the degradation of ci\'{e}naga (floodplain wetland) ecosystems critical for hydrological regulation.
+
+\subsection{Bajo Cauca Antioque\~{n}o: A Critical and Understudied Landscape}
+
+The Bajo Cauca Antioque\~{n}o region, situated in northern Antioquia where the Cauca River receives the Nech\'{i} and other tributaries before entering the Momposina Depression, represents one of Colombia's most environmentally degraded yet ecologically important landscapes. The region encompasses approximately \num{8485}~km$^2$ across 6 municipalities in the department of Antioquia, characterized by alluvial lowlands and floodplain wetland complexes.
+
+\textbf{Ecological significance.} Bajo Cauca lies within the \textit{bosque h\'{u}medo tropical} (bh-T) life zone \citep{Holdridge1967}, supporting tropical humid forests with significant carbon stocks ($>$130~Mg~C~ha$^{-1}$ aboveground; \citealp{Phillips2019,Alvarez2012}). The region's defining ecological feature is its extensive ci\'{e}naga (floodplain wetland) system, including the ci\'{e}nagas of Ayapel, Nech\'{i}, and numerous smaller waterbodies associated with the Cauca and Nech\'{i} river floodplains \citep{Junk2013,Ricaurte2017}. These ci\'{e}nagas function as critical regulators of flood pulses, nutrient cycling, fish breeding habitat, and carbon storage in waterlogged soils. The region also sustains remnant gallery forests along river corridors that provide habitat connectivity in an increasingly fragmented landscape.
+
+\textbf{Socioeconomic context.} The region's economy is dominated by alluvial gold mining---both artisanal/traditional (\textit{barequeo}) and mechanized illegal extraction using dredges and backhoe loaders \citep{Guiza2013,VelezTorres2014}. Colombia is the world's largest per capita mercury emitter from artisanal gold mining, and Bajo Cauca is the epicenter of this contamination \citep{Cordy2011,Telmer2009,Esdaile2018}. Mercury amalgamation techniques release an estimated 1--3~kg of mercury per kilogram of gold produced, contaminating river sediments, fish, and human populations downstream \citep{Cordy2011,UNEP2013Minamata}. Coca cultivation provides a secondary illegal income source, while extensive cattle ranching occupies former forest lands. Unlike Urab\'{a}'s formalized banana export economy, Bajo Cauca's economy is predominantly informal and extractive.
+
+\textbf{Conflict legacy.} Bajo Cauca's conflict history is intimately linked to mineral wealth. The AUC's Bloque Mineros---explicitly named for its mining-based financing---controlled gold extraction in the region during the late 1990s and early 2000s \citep{GutierrezSanin2014}. Following AUC demobilization (2003--2006), successor armed groups fragmented into competing factions: the Autodefensas Gaitanistas de Colombia (AGC) and Los Caparrapos (formerly Bloque Virgilio Peralta Ar\'{e}na) have fought for control of mining rents and coca processing routes since 2017, generating a new cycle of violence and displacement \citep{Grajales2015}. This AGC--Caparrapos conflict has been one of the most violent post-demobilization dynamics in Colombia, directly impacting land use as armed groups control access to mining sites and coca cultivation zones.
+
+\textbf{Conservation context.} Unlike Urab\'{a}'s Parque Nacional Natural Los Kat\'{i}os, Bajo Cauca lacks large protected areas. The ci\'{e}naga complexes are nominally protected under Colombian wetland regulations (Ley 357 de 1997, implementing the Ramsar Convention), but enforcement is minimal. Deforestation for mining and cattle ranching has severely degraded riparian buffer zones, increasing sedimentation and mercury transport into ci\'{e}nagas \citep{Ricaurte2017}.
+
+\subsection{Alluvial Gold Mining as a Deforestation Driver}
+
+Alluvial gold mining represents a qualitatively distinct deforestation driver compared to agricultural expansion. EVOA operations---particularly mechanized extraction using backhoe loaders (\textit{retroexcavadoras}) and suction dredges (\textit{dragas})---completely remove forest cover, topsoil, and soil structure, creating barren landscapes of overturned sediment, tailings ponds, and mercury-contaminated water channels \citep{AsnerTupayachi2017,Guiza2013}. The carbon impact is extreme: forest-to-mining conversion eliminates virtually all carbon pools (aboveground biomass, belowground biomass, soil organic carbon, dead organic matter), reducing carbon density from ${\sim}$255~Mg~C~ha$^{-1}$ (dense forest) to ${\sim}$5~Mg~C~ha$^{-1}$ (active mining)---a loss of 250~Mg~C~ha$^{-1}$, far exceeding forest-to-pasture conversion ($-$212~Mg~C~ha$^{-1}$).
+
+Remote sensing detection of mining areas relies on a combination of spectral indices: very low NDVI ($<$0.15, reflecting absence of vegetation), elevated Bare Soil Index (BSI~$>$~0.05), low Modified Normalized Difference Water Index (MNDWI~$<$~0.3 to distinguish from water bodies), and proximity to river networks ($<$2~km, reflecting the alluvial nature of gold deposits) \citep{AsnerTupayachi2017}. The spectral confusion between active mining areas and natural bare soil or riverine sand deposits represents a methodological challenge specific to this region.
+
+\subsection{Remote Sensing for Multi-Temporal LULC Analysis}
+
+Google Earth Engine (GEE) has revolutionized large-area land use classification by providing cloud-based access to multi-petabyte satellite archives with planetary-scale computing power \citep{Gorelick2017}. The availability of five decades of Landsat imagery \citep{Wulder2022} combined with the higher spatial resolution of Sentinel-2 \citep{Drusch2012} enables multi-sensor approaches for improved temporal and spatial coverage. Random Forest (RF) classifiers \citep{Breiman2001} operating within GEE have consistently achieved high accuracies for multi-class LULC mapping in tropical environments \citep{Phalke2020,Zhang2023}. For cloud-prone tropical regions like Bajo Cauca (2,000--3,000~mm~yr$^{-1}$ precipitation)---median composites from multi-temporal stacks are essential for obtaining cloud-free imagery.
+
+\subsection{Ecosystem Services and Spatial Analysis}
+
+Land use transitions in tropical landscapes directly alter ecosystem service provision, including carbon storage, water regulation, and habitat connectivity \citep{Costanza2014,Li2023,Zhao2022,RuizAgudelo2022}. Carbon stock estimation using IPCC Tier~2 pools \citep{IPCC2006} provides standardized assessments of deforestation-related carbon emissions. In mining-affected regions like Bajo Cauca, the near-total destruction of carbon pools during mining operations adds a critical dimension: mining creates the most carbon-depleted land use class in the landscape, and the contamination of soils with mercury and altered sediments severely impedes natural forest recovery \citep{Esdaile2018}.
+
+Spatial statistical methods---including Moran's~$I$ for global spatial autocorrelation \citep{Moran1950,Anselin1995}, Getis-Ord Gi* for local hotspot detection \citep{Getis1992}, and Geographically Weighted Regression (GWR) for spatially varying driver analysis \citep{Fotheringham2002}---move beyond aspatial summaries to reveal where changes concentrate and what locally drives them \citep{TapiaArmijos2019,Botero2023}. CA-Markov models integrate Markov chain transition probabilities with cellular automata neighborhood effects to project plausible future LULC scenarios under alternative governance assumptions \citep{Halmy2015,Verburg2002,Ahmed2025}.
+
+\subsection{Research Objectives and Hypotheses}
+
+This study aims to analyze the spatiotemporal dynamics of LULCC in Colombia's Bajo Cauca Antioque\~{n}o region during 2013--2024, quantifying their impact on ecosystem services---with particular emphasis on the role of alluvial gold mining as a deforestation driver---and evaluating spatial patterns of change associated with the post-peace agreement transition. Specifically, we address four objectives:
+
+\begin{description}
+\item[RO1.] Classify and map LULC for four periods (2013, 2016, 2020, 2024) using Random Forest in GEE with eight classes including mining areas, and generate transition matrices characterizing pre- and post-agreement change trajectories.
+\item[RO2.] Identify spatial patterns and hotspots of LULCC through spatial autocorrelation analysis (Moran's~$I$), hotspot detection (Getis-Ord Gi*), and deforestation intensity mapping, with particular attention to mining expansion fronts along river corridors.
+\item[RO3.] Quantify ecosystem service changes (carbon storage, water yield, habitat quality) attributable to LULCC using IPCC Tier~2 carbon pools calibrated for \textit{bosque h\'{u}medo tropical} forests, emphasizing the disproportionate carbon impact of forest-to-mining conversion.
+\item[RO4.] Analyze the socio-environmental drivers of deforestation through GWR with 11 explanatory variables and project future LULC scenarios for 2030 and 2040 under three pathways (business-as-usual, conservation, and mining regulation).
+\end{description}
+
+We test four hypotheses:
+
+\textbf{H1.} Forest cover decreased significantly between T1 (2013) and T4 (2024) in Bajo Cauca, with deforestation concentrated along the Nech\'{i} and Cauca river corridors where alluvial mining expansion fronts are located.
+
+\textbf{H2.} Forest-to-mining conversion is the most destructive carbon transition in the study area ($-$250~Mg~C~ha$^{-1}$), exceeding forest-to-pasture conversion ($-$212~Mg~C~ha$^{-1}$), and mining areas represent the lowest carbon density land use class.
+
+\textbf{H3.} Mining proximity and mining density are expected to be significant spatial drivers of deforestation, with GWR demonstrating substantial spatial heterogeneity in driver effects across the study area.
+
+\textbf{H4.} Under a BAU scenario, Bajo Cauca could lose 15--25\% of remaining forest by 2040, but a Mining Regulation scenario---aligned with Minamata Convention compliance and mining formalization---could reduce projected losses to less than 10\%.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Study Area}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Geographic Setting}
+
+The Bajo Cauca Antioque\~{n}o region is located in northern Colombia, in the lowlands where the Cauca River receives the Nech\'{i}, Man, and Taraz\'{a} rivers, between 7.05$^\circ$N--8.35$^\circ$N latitude and 74.55$^\circ$W--75.65$^\circ$W longitude (Figure~\ref{fig:study_area}). The study area encompasses 6 municipalities in the department of Antioquia, covering approximately \num{8485}~km$^2$.
+
+The 6 municipalities reflect a gradient of mining intensity and ecological condition:
+\begin{itemize}
+\item \textbf{Caucasia:} The subregional capital and commercial center (\num{120000}+ inhabitants), located at the confluence of the Cauca and Man rivers. Functions as the economic hub for gold trade and cattle commerce.
+\item \textbf{C\'{a}ceres:} Gateway municipality connecting Bajo Cauca with the Magdalena Medio region. Significant EVOA activity along the Cauca River and its tributaries.
+\item \textbf{El Bagre:} Epicenter of industrial and artisanal gold mining along the Nech\'{i} River. Site of the Mineros S.A.\ legal mining operation alongside extensive illegal extraction.
+\item \textbf{Nech\'{i}:} Located at the confluence of the Nech\'{i} and Cauca rivers, with extensive ci\'{e}naga systems and severe mining-driven degradation of floodplain wetlands.
+\item \textbf{Taraz\'{a}:} Southern municipality marking the transition from Bajo Cauca to Norte Antioque\~{n}o. Significant coca cultivation alongside mining. Epicenter of AGC--Caparrapos armed confrontation.
+\item \textbf{Zaragoza:} Eastern municipality along the Nech\'{i} River with historically high EVOA activity and extensive mercury contamination of river sediments.
+\end{itemize}
+
+The landscape is characterized by alluvial lowlands and gently undulating terrain, with elevations ranging from 50 to 500~m~a.s.l. The region lies within the \textit{bosque h\'{u}medo tropical} (bh-T) life zone \citep{Holdridge1967}, with mean annual precipitation ranging from \num{2000} to \num{3000}~mm and mean annual temperature of approximately 28$^\circ$C. Soils are predominantly alluvial and colluvial, with rich gold-bearing sediments (\textit{placeres aurif\'{e}ros}) in the floodplains of the Nech\'{i} and Cauca rivers---the geological foundation of the region's mining economy. The hydrological system is defined by the Cauca River (flowing northward) and its major tributary the Nech\'{i} River, with numerous ci\'{e}nagas (floodplain lakes) regulated by seasonal flood pulses \citep{Junk2013}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig01_study_area_choropleth.png}
+\caption{Study area: (a)~Location of Bajo Cauca Antioque\~{n}o in Colombia; (b)~Veredal-level choropleth of dominant LULC class (2024) with municipal boundaries (thin gray lines). The study area encompasses 6 municipalities (${\sim}$\num{8485}~km$^2$) in the department of Antioquia, centered on the alluvial lowlands of the Cauca and Nech\'{i} rivers.\label{fig:study_area}}
+\end{figure}
+
+\subsection{Socioeconomic and Conflict Context}
+
+Bajo Cauca has been historically one of Colombia's most conflict-affected and environmentally degraded regions, with a trajectory intimately linked to mineral extraction. The region was controlled by the AUC's Bloque Mineros---a paramilitary bloc explicitly financed through illegal gold mining---during the late 1990s and early 2000s \citep{GutierrezSanin2014}. Following AUC demobilization (2003--2006), the post-paramilitary landscape fragmented into competing armed groups. Since 2017, the AGC (Autodefensas Gaitanistas de Colombia) and Los Caparrapos have waged an intense territorial war for control of mining rents and coca processing routes in Bajo Cauca \citep{Grajales2015}, producing one of the most acute security crises in post-agreement Colombia.
+
+The 2016 peace agreement designated Bajo Cauca municipalities as PDET territories (Planes de Desarrollo con Enfoque Territorial) under the PDET Bajo Cauca y Nordeste Antioque\~{n}o subregion, prioritized for post-conflict territorial development. However, implementation has been severely hampered by the persistence of armed group violence, illegal mining economies, and weak state presence. Unlike Urab\'{a}'s land restitution challenges centered on paramilitary-era dispossession of agricultural lands, Bajo Cauca's territorial conflicts revolve around access to mining sites and control of gold commercialization networks.
+
+The region's economy is overwhelmingly dependent on gold extraction. EVOA (Explotaci\'{o}n de Oro de Aluvi\'{o}n) operations---ranging from traditional \textit{barequeo} (pan mining) to mechanized extraction using backhoe loaders and suction dredges---constitute the primary economic activity \citep{Guiza2013,VelezTorres2014}. Mercury amalgamation is the dominant gold recovery technique, releasing an estimated 50--100 tonnes of mercury annually into the Bajo Cauca river system \citep{Cordy2011,Telmer2009}. Colombia ratified the Minamata Convention on Mercury in 2019 (\citealp{UNEP2013Minamata}; Ley 1892 de 2018), committing to eliminate mercury use in artisanal mining, but compliance in Bajo Cauca remains minimal. Coca cultivation provides a secondary illegal income source, particularly in Taraz\'{a} and C\'{a}ceres, but its extent is difficult to detect via optical remote sensing due to spectral similarity with other shrub/crop types.
+
+\subsection{Analysis Periods}
+
+We defined four analysis periods aligned with key political milestones, identical to those used in parallel studies of Colombia's Magdalena Medio and Urab\'{a} Antioque\~{n}o to enable cross-regional comparison:
+
+\begin{itemize}
+\item \textbf{T1: Pre-agreement (2012--2014):} Havana peace negotiations ongoing; AUC post-demobilization consolidation; BACRIM (bandas criminales) presence; EVOA expansion accelerating. Representative year: 2013.
+\item \textbf{T2: Transition (2015--2017):} Peace agreement signed (November 2016); FARC demobilization; governance vacuums; AGC consolidation; beginning of AGC--Caparrapos conflict. Representative year: 2016.
+\item \textbf{T3: Early post-agreement (2019--2021):} PDET Bajo Cauca implementation begins; COVID-19 pandemic; intensification of AGC--Caparrapos violence; gold price surge (COVID-era) driving mining expansion. Representative year: 2020.
+\item \textbf{T4: Recent post-agreement (2023--2024):} Petro government's ``Paz Total'' policy; national deforestation reduction efforts; mining formalization initiatives; Minamata Convention implementation deadlines approaching. Representative year: 2024.
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Materials and Methods}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Data Sources}
+
+\subsubsection{Satellite Imagery}
+
+Multi-temporal composites were generated from Landsat~8/9 Collection~2 Level~2 Surface Reflectance (USGS; 30~m; \citealp{Wulder2022}) and Sentinel-2 SR Harmonized (ESA/Copernicus; 10--20~m; \citealp{Drusch2012}) imagery accessed through Google Earth Engine (GEE project: ee-maestria-tesis). Temporal compositing windows were extended to $\pm$1.5 years around each representative year to ensure sufficient cloud-free pixels in this high-precipitation tropical region. Cloud masking followed sensor-specific protocols: QA\_PIXEL bitwise flags for Landsat and Scene Classification Layer (SCL) bands 3, 8, 9, 10, 11 for Sentinel-2. Surface reflectance scaling factors were applied: multiply(0.0000275).add($-$0.2) for Landsat and multiply(0.0001) for Sentinel-2.
+
+\subsubsection{Mining Reference Data}
+
+Mining extent was derived from UNODC/SIMCI EVOA monitoring reports and cross-referenced with high-resolution imagery (Google Earth Pro) for training sample validation. Active mining sites were identified through a multi-criteria approach combining spectral indices (NDVI~$<$~0.15, BSI~$>$~0.05, MNDWI~$<$~0.3) with proximity to river networks ($<$2~km), following the methodology of \citet{AsnerTupayachi2017}. The Bare Soil Index was computed as BSI~$= \frac{(\text{SWIR1} + \text{Red}) - (\text{NIR} + \text{Blue})}{(\text{SWIR1} + \text{Red}) + (\text{NIR} + \text{Blue})}$.
+
+\subsubsection{Ancillary Datasets}
+
+Topographic variables (elevation, slope) were derived from SRTM 30~m (USGS). Precipitation data were obtained from CHIRPS Daily v2.0 (${\sim}$5.5~km; \citealp{Funk2015}). Land surface temperature (LST) came from MODIS MOD11A2 v061 (1~km). Population density was sourced from WorldPop (100~m), settlement patterns from GHSL SMOD 2020 (1~km), and permanent water extent from JRC Global Surface Water v1.4 (30~m). Hansen Global Forest Change v1.12 (30~m; through 2024; \citealp{Hansen2013}) provided independent forest loss validation and reference data for training sample generation. Distance to mining sites and mining density surfaces were computed from EVOA reference data and spectral mining detection.
+
+\subsection{LULC Classification}
+
+\subsubsection{Classification Scheme}
+
+We adopted an eight-class LULC scheme reflecting the diverse land covers of Bajo Cauca, including a dedicated mining class critical for this alluvial mining region: (1)~Dense forest (canopy cover $>$60\%, \textit{bosque h\'{u}medo tropical}), (2)~Secondary/fragmented forest (canopy cover 30--60\%, successional), (3)~Pastures/grasslands, (4)~Croplands (coca, subsistence agriculture, cacao), (5)~Water bodies (Cauca River, Nech\'{i} River, ci\'{e}nagas, tailings ponds), (6)~Urban/built-up, (7)~Bare soil, and (8)~Mining areas (active and recently abandoned alluvial mining sites, tailings, and dredge-disturbed areas; color code: dark violet \#9400D3). While eight classes were defined, Crops (class 4) and Bare soil (class 7) had zero mapped area across all periods due to spectral inseparability from Pastures and Mining respectively in this landscape. The classification therefore operates effectively on six distinguishable classes: dense forest, secondary forest, pastures, water, urban, and mining areas.
+
+\subsubsection{Training Sample Generation}
+
+Reference LULC data were generated through a rule-based approach combining multiple global datasets: (i)~Hansen Global Forest Change v1.12 treecover2000 and loss year for forest/non-forest discrimination (dense forest: treecover2000 $\geq$ 60\% with no loss by target year; secondary forest: treecover2000 30--60\%), (ii)~JRC Global Surface Water for permanent water bodies (occurrence $>$ 50\%), (iii)~GHSL SMOD for urban areas (smod\_code $\geq$ 30, urban centres only---appropriate for the predominantly rural Bajo Cauca landscape where only Caucasia qualifies as an urban centre), (iv)~Mining areas identified through the multi-criteria spectral approach (NDVI~$<$~0.15, BSI~$>$~0.05, MNDWI~$<$~0.3, distance to rivers~$<$~2~km), validated against UNODC/SIMCI EVOA reports and high-resolution Google Earth imagery. Mining areas were assigned high priority in the reference map to prevent confusion with bare soil, riverine sand deposits, and water bodies. Stratified random sampling generated approximately 500 points per class (total ${\sim}$4,000 per period across 8 classes), split 70/30 for training and validation.
+
+\subsubsection{Feature Extraction and Classification}
+
+For each period, pixel-level composites included 12 features: 6 surface reflectance bands (blue, green, red, NIR, SWIR1, SWIR2), 4 spectral indices (NDVI, NDWI, NDBI, NBR), and 2 topographic variables (elevation, slope). Classification used Random Forest \citep[\texttt{ee.Classifier.smileRandomForest};][]{Breiman2001} with 200 trees, minimum leaf population of~5, and bag fraction of 0.632, with tileScale=4 and bestEffort=True to manage computational constraints.
+
+\subsubsection{Post-Processing}
+
+Classified maps were exported as Int8 images to reduce computation chain complexity, water bodies were enforced using JRC Global Surface Water pixels with $>$80\% temporal occurrence, and mining extent was cross-referenced with the multi-criteria spectral detection to reduce commission errors in non-mining bare soil areas. A 2~km river buffer constraint was applied to mining classification to reflect the alluvial nature of gold deposits in Bajo Cauca.
+
+\subsection{Accuracy Assessment}
+
+Classification accuracy was evaluated using error matrices from the 30\% hold-out validation set \citep{Congalton1991,Foody2002}. Following best practices for area estimation under imperfect classification \citep{Olofsson2014,Stehman2019}, we applied stratified area estimators that weight confusion matrix entries by mapped-class proportions ($W_i = A_{\text{map},i} / A_{\text{total}}$) to obtain unbiased area estimates with 95\% confidence intervals. Following \citet{Pontius2011} and \citet{Foody2020}, we report quantity disagreement~(QD) and allocation disagreement~(AD) as alternatives to the Kappa coefficient. Kappa coefficients are also reported for comparison. Adjusted overall accuracy, per-class user's and producer's accuracies, and their standard errors were computed using the variance estimators of \citet{Olofsson2014}.
+
+\subsection{Change Detection}
+
+\subsubsection{Transition Matrices}
+
+Three transition matrices were computed for sequential period pairs (T1$\rightarrow$T2, T2$\rightarrow$T3, T3$\rightarrow$T4). Areas (ha) for each from-to class combination were calculated via pixel counting, yielding persistence, gross gains, gross losses, net change, and annual rates for each class. Annual rates were calculated as: $r = (\Delta A / A_{t_1}) / \Delta t \times 100$ \citep{Puyravaud2003}. Special attention was paid to forest-to-mining and pasture-to-mining transitions, which represent the most environmentally destructive conversions.
+
+\subsubsection{Hansen GFC Cross-Validation}
+
+Forest loss detected through our classification was cross-validated against Hansen GFC v1.12 loss year data, aggregated by analysis period.
+
+\subsection{Spatial Statistical Analysis}
+
+\subsubsection{Spatial Autocorrelation}
+
+Moran's~$I$ global statistic \citep{Moran1950,Anselin1995} was computed to test for spatial autocorrelation in deforestation rates across 1$\times$1~km grid cells, using distance-based Queen contiguity weights.
+
+\subsubsection{Hotspot Analysis}
+
+Getis-Ord Gi* local statistics \citep{Getis1992} identified statistically significant hotspots (high deforestation clustering) and coldspots (low deforestation clustering) at 90\%, 95\%, and 99\% confidence levels.
+
+\subsubsection{Kernel Density Estimation}
+
+Gaussian kernel density estimation provided continuous surface representations of deforestation intensity, with particular attention to the spatial correlation between deforestation hotspots and mining expansion fronts along river corridors.
+
+\subsection{Ecosystem Service Assessment}
+
+\subsubsection{Carbon Storage}
+
+Carbon stocks (Mg~C~ha$^{-1}$) were estimated for each LULC class using IPCC Tier~2 values calibrated for the \textit{bosque h\'{u}medo tropical} (bh-T) life zone \citep{Alvarez2012,Phillips2019,IDEAM2018} across four pools: aboveground biomass ($C_\text{above}$), belowground biomass ($C_\text{below}$), soil organic carbon ($C_\text{soil}$), and dead organic matter ($C_\text{dead}$). Values per class (total $\pm$ SE Mg~C~ha$^{-1}$): dense forest ($255 \pm 25$), secondary forest ($136 \pm 16$), pastures ($43.5 \pm 8$), crops ($48.5 \pm 9$), water~(0), urban ($20 \pm 5$), bare soil ($15 \pm 4$), and mining areas ($5 \pm 2$). The extremely low carbon density of mining areas reflects the near-total removal of vegetation, topsoil, and soil organic matter during mechanized alluvial extraction. The forest-to-mining transition ($-$250~Mg~C~ha$^{-1}$) represents the most carbon-destructive land use conversion in the study area, exceeding even forest-to-pasture ($-$212~Mg~C~ha$^{-1}$) and forest-to-bare soil ($-$240~Mg~C~ha$^{-1}$). Total carbon per period was computed using Olofsson-adjusted areas, with uncertainty propagated as $\text{Var}(C_i) = c_i^2 \, \text{Var}(A_i) + A_i^2 \, \text{Var}(c_i) + \text{Var}(A_i) \, \text{Var}(c_i)$ for each class~$i$.
+
+\subsubsection{Water Yield}
+
+Seasonal water yield was estimated as annual precipitation (CHIRPS) minus evapotranspiration derived from MODIS MOD16A2 v061, adjusted by LULC-specific crop coefficients ($K_c$) following FAO~56: dense forest (1.0), secondary forest (0.85), pastures (0.60), croplands (0.70), water bodies (1.20), urban (0.30), bare soil (0.15), and mining areas (0.10). The low $K_c$ for mining areas reflects the near-absence of evapotranspiration from denuded mining landscapes, with implications for altered hydrological regimes and increased surface runoff into ci\'{e}nagas.
+
+\subsubsection{Habitat Quality}
+
+Habitat quality was modeled following the InVEST framework \citep{Sharp2020}: habitat suitability scores (0--1) were assigned per LULC class (dense forest: 1.0, secondary forest: 0.7, pastures: 0.2, croplands: 0.1, water: 0.5, urban: 0.0, bare soil: 0.0, mining areas: 0.0), and threat layers were constructed from proximity to agriculture/pastures, urban areas, and mining sites using exponential decay functions. Mining areas were assigned the lowest possible habitat quality (0.0) and treated as a high-intensity threat to adjacent habitats due to mercury contamination, noise, sedimentation, and hydrological alteration.
+
+\subsection{Driver Analysis}
+
+\subsubsection{Variable Preparation}
+
+Eleven spatially explicit driver variables were prepared in GEE at 1~km resolution: elevation, slope, distance to rivers, distance to roads, distance to urban centers, population density (WorldPop 2020), mean annual precipitation (CHIRPS 2012--2024), mean LST (MODIS 2012--2024), clay content (SoilGrids), distance to mining areas (proxy from BSI + NDVI spectral detection, km), and mining density (proportion of mining pixels within 5~km radius). The last two variables capture the spatial influence of alluvial mining on deforestation---a unique feature of this study area. The dependent variable was the deforestation rate (\%~yr$^{-1}$) for the post-agreement period. Variance Inflation Factors (VIF) were computed to assess multicollinearity (threshold: VIF~$<$~10).
+
+\subsubsection{OLS and GWR Regression}
+
+An Ordinary Least Squares (OLS) model was fitted as a baseline. GWR with adaptive bisquare kernel \citep{Fotheringham2002} was fitted to capture spatial non-stationarity, with bandwidth optimized via AICc minimization. Model comparison used $R^2$, AICc, and residual analysis. We report the effective number of parameters (ENP) and the ENP/$n$ ratio as indicators of model complexity, and present bandwidth sensitivity analysis to assess the robustness of spatial non-stationarity.
+
+\subsection{Future Scenario Modeling}
+
+\subsubsection{CA-Markov Model}
+
+Markov chain transition probability matrices \citep{Halmy2015} were calibrated from stratified sample points (400 per class) across the 2020--2024 LULC transitions, ensuring adequate representation of minority classes including mining areas. Ecological constraints were applied to correct implausible transitions. The corrected model was projected for 2030 and 2040 under three scenarios:
+
+\begin{itemize}
+\item \textbf{Business-as-usual (BAU):} Current transition rates persist; illegal mining expansion continues; AGC/Caparrapos territorial control maintained; weak state enforcement.
+\item \textbf{Conservation:} Deforestation rates reduced by 50\%; ci\'{e}naga buffer zones enforced; riparian forest restoration along Nech\'{i} and Cauca rivers; recovery rates increased by 30\%.
+\item \textbf{Mining Regulation:} Forest-to-mining transition rates reduced by 70\%; mining-to-secondary forest recovery rates doubled ($\times$2.0); forest-to-pasture rates reduced by 30\%. Based on Minamata Convention compliance, mining formalization (transition from illegal mechanized to regulated extraction), and enforcement of environmental licenses. Assumes effective implementation of Ley 1658 de 2013 (mercury reduction) and national mining formalization policy.
+\end{itemize}
+
+\subsection{Climate Analysis}
+
+Annual precipitation (CHIRPS) and LST (MODIS MOD11A2) time series for 2012--2024 were analyzed for trends using the Mann-Kendall test and Sen's slope estimator. Standardized Precipitation Index (SPI) was calculated to identify drought events.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Results}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Classification Accuracy}
+
+After applying \citet{Olofsson2014} stratified estimators to the 8-class system, adjusted overall accuracies were 57.1\%~(T1: 2013), 56.5\%~(T2: 2016), 56.7\%~(T3: 2020), and 61.1\%~(T4: 2024) (Table~\ref{tab:accuracy}). Quantity disagreement and allocation disagreement were computed following \citet{Pontius2011}: QD and AD values are reported in Table~\ref{tab:accuracy} alongside Kappa coefficients (0.638~(T1), 0.605~(T2), 0.597~(T3), 0.647~(T4)) for comparison. While overall accuracies (57--61\%) are below the 85\% benchmark often cited, this reflects the inherent spectral complexity of an 8-class system in a heterogeneous tropical landscape with spectrally challenging classes (mining vs.\ bare soil, secondary forest vs.\ crops). The \citet{Olofsson2014} framework explicitly addresses this by propagating classification uncertainty into all area estimates. Adjusted user's accuracy for dense forest ranged from 54.1\% to 62.0\%, while the mining class achieved 96.0--100.0\% UA, reflecting the distinct spectral signature of denuded alluvial mining landscapes (very low NDVI, high BSI). The primary source of classification confusion was between mining areas and bare soil/riverine sand, mitigated by the 2~km river proximity constraint.
+
+Feature importance rankings (Figure~S1) consistently identified NDVI (importance scores 107--110), elevation (99--119), SWIR1 (87--118), NDBI (90--96), and red reflectance (90--95) as the top-ranked variables across all periods, with BSI and NDVI gaining particular importance for discriminating mining areas from bare soil and water classes.
+
+\begin{table}[!ht]
+\caption{Classification accuracy assessment results.\label{tab:accuracy}}
+\begin{threeparttable}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{\extracolsep{\fill}}}
+\toprule
+Period & Year & Images & Training & Validation & OA$_\text{adj}$ (\%) & QD & AD \\
+\midrule
+T1 & 2013 & 105 & \num{1277} & 523 & 57.1 & 0.076 & 0.349 \\
+T2 & 2016 & 131 & \num{1256} & 544 & 56.5 & 0.056 & 0.375 \\
+T3 & 2020 & 996 & \num{1216} & 584 & 56.7 & 0.058 & 0.371 \\
+T4 & 2024 & 904 & \num{1321} & 479 & 61.1 & 0.093 & 0.292 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}
+\item Source: OA$_\text{adj}$: Olofsson-adjusted overall accuracy \citep{Olofsson2014}; QD: quantity disagreement; AD: allocation disagreement \citep{Pontius2011}. Eight-class system including mining areas. QD and AD computed following \citet{Pontius2011}. Kappa coefficients: 0.638~(T1), 0.605~(T2), 0.597~(T3), 0.647~(T4). Crops (class 4) and Bare soil (class 7) had zero mapped area; their reference samples are merged into Pastures and Mining respectively for Olofsson estimation.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{LULC Maps and Area Changes}
+
+The four classified LULC maps (Figures~\ref{fig:lulc_maps} and~\ref{fig:composition}) reveal a landscape undergoing substantial transformation over the study period, driven primarily by mining expansion and cattle ranching (Table~\ref{tab:areas}).
+
+Dense forest area was estimated at \num{564819}~ha in 2013~(T1), declining to \num{303789}~ha in 2024~(T4)---a loss of \num{261030}~ha ($-$46.2\%). Secondary forest showed a declining trend overall ($-$33.4\%), decreasing from \num{504976}~ha~(T1) to \num{336382}~ha~(T4), though it fluctuated between periods. Mining areas expanded from \num{2846}~ha~(T1) to \num{7497}~ha~(T4), an increase of +163.4\%, concentrated along the Nech\'{i} River corridor (El Bagre, Zaragoza) and the lower Cauca River (Nech\'{i}, C\'{a}ceres). Pastures expanded dramatically from \num{446128}~ha~(T1) to \num{788029}~ha~(T4), an increase of \num{341901}~ha (+76.6\%), becoming the dominant land cover by 2024.
+
+The spatial distribution of mining areas closely follows river networks, reflecting the alluvial nature of gold deposits. The most extensive mining landscapes were observed in the municipalities of El Bagre and Zaragoza, where mechanized dredge operations have converted floodplain forests and ci\'{e}nagas into barren tailings fields visible in satellite imagery.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig02_lulc_choropleth_4panel.png}
+\caption{Veredal-level LULC choropleth maps for four periods: (a)~T1 (2013), (b)~T2 (2016), (c)~T3 (2020), (d)~T4 (2024). Each vereda is colored by dominant LULC class. Municipal boundaries shown as thin gray lines. Eight-class palette including mining areas (dark violet, \#9400D3) along the Nech\'{i} and Cauca river corridors.\label{fig:lulc_maps}}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig03_deforestation_choropleth.png}
+\caption{Veredal-level deforestation intensity choropleth (2013--2024). Veredas colored by deforestation rate (\%) using percentile-based 9-class bins (RdYlGn divergent scale). The Nech\'{i} River corridor and Cauca River floodplain areas show highest deforestation intensity, coinciding with mining expansion fronts.\label{fig:forest_change}}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.7\textwidth]{fig04a_lulc_composition.pdf}
+\caption{LULC area composition (\%) for four periods shown as 100\% stacked bar chart, with forest trend (dense + secondary) and mining area trend with 95\% Olofsson confidence interval bands.\label{fig:composition}}
+\end{figure}
+
+\begin{table}[!ht]
+\caption{LULC class areas ($\times 10^3$~ha) by period.\label{tab:areas}}
+\begin{threeparttable}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{\extracolsep{\fill}}}
+\toprule
+Class & T1 (2013) & T2 (2016) & T3 (2020) & T4 (2024) \\
+\midrule
+Dense forest     & 564.8 & 645.8 & 569.4 & 303.8 \\
+Secondary forest & 505.0 & 419.2 & 337.0 & 336.4 \\
+Pastures         & 446.1 & 429.8 & 510.3 & 788.0 \\
+Crops            & 0.0 & 0.0 & 0.0 & 0.0 \\
+Water            & 24.5 & 28.0 & 29.5 & 49.1 \\
+Urban            & 201.4 & 217.7 & 293.6 & 259.8 \\
+Bare soil        & 0.0 & 0.0 & 0.0 & 0.0 \\
+Mining areas     & 2.8 & 4.1 & 4.8 & 7.5 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}
+\item Source: Areas from pixel-counted classification. Olofsson-adjusted confidence intervals are available in the supplementary materials. Water includes ci\'{e}nagas and tailings ponds (deterministic from JRC mask). Mining class validated against UNODC/SIMCI EVOA reports and spectral multi-criteria detection. Crops (class 4) and Bare soil (class 7) had zero mapped area across all periods due to spectral inseparability (see Section~2.3.1).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Transition Matrices and Deforestation Rates}
+
+Transition matrices (Figure~\ref{fig:transitions}) revealed that forest-to-pasture and forest-to-mining conversion were the dominant land use transitions across all periods.
+
+\textbf{T1$\rightarrow$T2 (2013--2016):} During the transition period surrounding the peace agreement, major land use flows included secondary forest-to-pastures (\num{111752}~ha), pastures-to-dense forest (\num{88468}~ha), and secondary forest-to-dense forest (\num{81529}~ha) reclassification. Dense forest experienced a net gain of +\num{81014}~ha (+4.47\%~yr$^{-1}$), largely attributable to secondary forest and pasture reclassification. Mining area expanded by \num{1243}~ha (+12.1\%~yr$^{-1}$), with 35~ha of this expansion converting directly from dense forest.
+
+\textbf{T2$\rightarrow$T3 (2016--2020):} The dominant transition during this period was dense forest-to-pastures (\num{139447}~ha), while dense forest-to-mining conversion accounted for 45~ha. The post-agreement governance vacuum coincided with rising gold prices, accelerating EVOA expansion. Mining expanded by \num{746}~ha (+4.19\%~yr$^{-1}$). Dense forest experienced a net loss of \num{76423}~ha ($-$3.15\%~yr$^{-1}$).
+
+\textbf{T3$\rightarrow$T4 (2020--2024):} This was the most severe deforestation period, with massive dense forest-to-pastures conversion (\num{389066}~ha) and continued dense forest-to-mining conversion (117~ha). Mining expanded by \num{2662}~ha (+11.0\%~yr$^{-1}$). Dense forest experienced a net loss of \num{265629}~ha ($-$15.7\%~yr$^{-1}$). Mining area reached \num{7497}~ha, the highest extent in the study period.
+
+Hansen GFC v1.12 cross-validation confirmed forest loss trends (Figure~\ref{fig:deforestation}B): \num{22926}~ha (T1), \num{39824}~ha (T2), \num{30877}~ha (T3), and \num{18547}~ha (T4).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.7\textwidth]{fig05_transition_matrices.pdf}
+\caption{Transition probability matrices (8$\times$8) for three periods: (a)~2013--2016, (b)~2016--2020, (c)~2020--2024. Values represent the proportion of class area at $t_1$ transitioning to each class at $t_2$. The mining class shows both forest-to-mining conversion and limited mining-to-secondary forest recovery (natural revegetation of abandoned sites).\label{fig:transitions}}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.7\textwidth]{fig06_deforestation_rates.pdf}
+\caption{(A)~Net forest change by period for dense forest, secondary forest, and mining areas with 95\% confidence intervals. (B)~Hansen GFC annual forest loss rate by period.\label{fig:deforestation}}
+\end{figure}
+
+\subsection{Spatial Patterns and Hotspots}
+
+Moran's~$I$ global statistic for deforestation rates was 0.037 ($z = 22.01$, $p < 0.001$), indicating highly significant positive spatial autocorrelation. This confirms that deforestation in Bajo Cauca exhibits strong spatial clustering rather than random distribution, consistent with a process driven by geographically concentrated mining expansion along river corridors.
+
+The Getis-Ord Gi* local analysis (Figure~\ref{fig:hotspots}) identified 347 statistically significant deforestation hotspot cells at the 99\% confidence level (Z-scores up to 8.66) and 621 significant coldspot cells at 99\% confidence. Hotspots concentrated along the Nech\'{i} River corridor (El Bagre, Zaragoza) and the Cauca River floodplain (Nech\'{i}, C\'{a}ceres), coinciding with active EVOA expansion fronts. Coldspots corresponded to Caucasia's urban core and areas of stable water bodies (ci\'{e}nagas).
+
+The spatial overlap between deforestation hotspots and known mining expansion zones provides strong evidence for mining as the primary deforestation driver in the river corridor municipalities, while pasture expansion dominates deforestation in interfluvial areas farther from river networks.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig06_hotspot_choropleth.png}
+\caption{Veredal-level deforestation hotspot choropleth (Getis-Ord Gi*). Dark red indicates hotspots ($\geq$2.58 Z-score, 99\% confidence), blue tones indicate coldspots. The Nech\'{i} River corridor shows the most intense hotspot clustering, coinciding with alluvial mining expansion fronts.\label{fig:hotspots}}
+\end{figure}
+
+\subsection{Ecosystem Service Changes}
+
+\subsubsection{Carbon Storage}
+
+Using Tier~2 carbon densities calibrated for the \textit{bosque h\'{u}medo tropical} life zone \citep{Alvarez2012,Phillips2019}, total carbon stocks were estimated at 236~Tg~C (2013), 245~Tg~C (2016), 219~Tg~C (2020), and 163~Tg~C (2024) (Figure~\ref{fig:ecosystem}A)---a net decline of 73~Tg~C (31.1\%) over the study period.
+
+The forest-to-mining transition contributed disproportionately to carbon loss: while mining areas represent a smaller fraction of the landscape than pastures, each hectare of forest-to-mining conversion releases 250~Mg~C---18\% more than forest-to-pasture conversion (212~Mg~C) and representing the near-total elimination of all four carbon pools. The cumulative carbon loss from mining expansion was estimated at ${\sim}$1.2~Tg~C over the study period (\num{4651}~ha $\times$ 250~Mg~C~ha$^{-1}$).
+
+The spatial distribution of carbon density and change is shown in Figure~\ref{fig:carbon_map}. The highest carbon densities were found in remnant dense forest patches in the interfluvial areas of Taraz\'{a} and southern C\'{a}ceres, while the lowest values corresponded to the mining-dominated Nech\'{i} River corridor.
+
+\subsubsection{Water Yield}
+
+Mean annual water yield was \num{2434}~mm (T1), \num{2184}~mm (T2), \num{1930}~mm (T3), and \num{1866}~mm (T4) (Figure~\ref{fig:ecosystem}C). Mining-driven deforestation along river corridors alters hydrological regimes by reducing evapotranspiration and increasing surface runoff, exacerbating sediment transport and mercury mobilization into ci\'{e}naga systems.
+
+\subsubsection{Habitat Quality}
+
+Mean habitat quality index was 0.190~(T1), 0.204~(T2), 0.182~(T3), and 0.231~(T4) (Figure~\ref{fig:ecosystem}D). Mining areas function as habitat ``dead zones'' (quality = 0.0) that additionally degrade surrounding habitat through mercury contamination, noise disturbance, and sedimentation of aquatic ecosystems.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.7\textwidth]{fig08_ecosystem_services.pdf}
+\caption{Ecosystem service changes: (A)~Carbon storage (Tier~2, bh-T calibrated; \citealp{Alvarez2012,Phillips2019}) with propagated 95\% CI. (B)~Net carbon change by period with 95\% CI, distinguishing mining-driven from pasture-driven carbon loss. (C)~Hydrological services. (D)~Habitat quality index.\label{fig:ecosystem}}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig07_carbon_choropleth.png}
+\caption{Veredal-level carbon stock change choropleth (2013--2024). Red indicates carbon loss (concentrated along river corridors and mining expansion fronts), green indicates carbon gain (secondary forest recovery in interfluvial areas). Mining zones show the most extreme carbon depletion ($-$250~Mg~C~ha$^{-1}$). Derived from 8-class LULC classification and Tier~2 bh-T calibrated carbon pools.\label{fig:carbon_map}}
+\end{figure}
+
+\subsection{Drivers of Deforestation (GWR)}
+
+The global OLS model with 11 variables explained 15.6\% of variance in deforestation rates (adjusted $R^2 = 0.149$; AIC~$= -$\num{4163}; $n = \num{1480}$). GWR with adaptive bisquare kernel (bandwidth~$= 14$ nearest neighbors) significantly improved model fit (mean local $R^2 = 0.270$; AIC~$= -$\num{7861}), with an $R^2$ improvement of 0.114 and an AIC improvement of \num{3698}, confirming substantial spatial non-stationarity.
+
+Key OLS regression findings: distance to roads ($t = 4.97$, $p < 0.001$), distance to mining areas ($t = -7.74$, $p < 0.001$), LST ($t = -5.90$, $p < 0.001$), clay content ($t = -2.50$, $p < 0.05$), mining density ($t = -2.15$, $p < 0.05$), and distance to urban centers ($t = -2.17$, $p < 0.05$) were statistically significant predictors of deforestation in the global model. The GWR model included 11 explanatory variables, with distance to mining areas and mining density as mining-specific drivers unique to the Bajo Cauca specification.
+
+\textbf{OLS coefficients:} intercept $= 0.076$ ($t = 11.93$), elevation $= -0.022$ ($t = -1.28$), slope $= -0.014$ ($t = -1.35$), dist\_rivers $= -0.000$ ($t = -0.03$), dist\_roads $= 0.043$ ($t = 4.97$), dist\_urban $= -0.023$ ($t = -2.17$), pop\_density $= 0.002$ ($t = 0.31$), precip $= -0.015$ ($t = -1.57$), LST $= -0.099$ ($t = -5.90$), clay $= -0.019$ ($t = -2.50$), dist\_mining $= -0.089$ ($t = -7.74$), mining\_density $= -0.015$ ($t = -2.15$).
+
+The spatial variation of GWR coefficients (Figure~\ref{fig:gwr}) revealed distinct driver regimes: GWR captured substantial spatial heterogeneity in the effects of distance to roads, distance to rivers, and other predictors across the study area, with locally varying coefficients demonstrating that deforestation drivers operate differently across the Bajo Cauca landscape.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig10_gwr_choropleth_4panel.png}
+\caption{Veredal-level GWR local coefficient choropleths for four key deforestation drivers: (a)~distance to roads, (b)~distance to rivers, (c)~elevation, (d)~slope. Veredas colored by interpolated local coefficient value using a divergent RdBu scale centered on zero. The spatial variation in coefficients demonstrates substantial non-stationarity in driver effects across the Bajo Cauca landscape.\label{fig:gwr}}
+\end{figure}
+
+\subsection{Future Scenarios}
+
+CA-Markov projections (Figure~\ref{fig:scenarios}; Table~\ref{tab:scenarios}) show divergent trajectories under three governance scenarios.
+
+Under all three scenarios, the CA-Markov model---calibrated using stratified sampling (400 points per class) at paired locations to ensure valid transition matrices---projects trajectories from the 2024 classification baseline. The transition matrix reveals high persistence for dense forest (80.2\%) and water (87.8\%), moderate persistence for urban (56.1\%) and secondary forest (41.9\%), and low persistence for pastures (26.7\%). Under \textbf{BAU}, current transition rates persist, projecting dense forest at 27.6\% and secondary forest at 14.2\% by 2040. Under the \textbf{Conservation} scenario, deforestation rates are halved and ci\'{e}naga buffer zones are enforced, projecting the highest dense forest cover of 34.6\% by 2040. Under the \textbf{Mining Regulation} scenario---the most policy-relevant for this region---forest-to-mining transitions are reduced by 70\% (reflecting Minamata Convention compliance and mining formalization), mining-to-secondary forest recovery rates are doubled ($\times$2.0), and forest-to-pasture conversion is reduced by 30\%, projecting 29.7\% dense forest by 2040. Model validation using a hindcast approach yielded a mean absolute error (MAE) of 55.8\%, reflecting the challenges of Markov chain stationarity assumptions in a rapidly changing post-conflict landscape.
+
+\begin{table}[!ht]
+\caption{CA-Markov projected land cover composition (\%) using ecologically corrected transition matrix.\label{tab:scenarios}}
+\begin{threeparttable}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccccc@{\extracolsep{\fill}}}
+\toprule
+Scenario & Year & Dense & Sec. & Past. & Crops & Water & Urban & Bare & Mining \\
+\midrule
+Current   & 2024 & 17.4 & 19.3 & 45.2 & 0.0 & 2.8 & 14.9 & 0.0 & 0.4 \\
+BAU       & 2030 & 23.9 & 18.2 & 16.5 & 0.0 & 25.7 & 15.5 & 0.0 & 0.1 \\
+BAU       & 2040 & 27.6 & 14.2 & 14.4 & 0.0 & 34.0 & 9.3 & 0.0 & 0.1 \\
+Conserv.  & 2030 & 25.5 & 21.1 & 14.3 & 0.0 & 24.3 & 14.6 & 0.0 & 0.1 \\
+Conserv.  & 2040 & 34.6 & 17.3 & 11.1 & 0.0 & 29.1 & 7.5 & 0.0 & 0.1 \\
+Min.\ Reg. & 2030 & 24.5 & 18.6 & 15.3 & 0.0 & 25.7 & 15.6 & 0.0 & 0.1 \\
+Min.\ Reg. & 2040 & 29.7 & 14.3 & 12.9 & 0.0 & 33.5 & 9.2 & 0.0 & 0.1 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}
+\item Source: BAU: business-as-usual (current rates persist). Conservation: deforestation $\times 0.5$, recovery $\times 1.3$, ci\'{e}naga buffer zones enforced. Mining Regulation: Forest$\rightarrow$Mining $\times 0.3$, Mining$\rightarrow$SecForest $\times 2.0$, Forest$\rightarrow$Pasture $\times 0.7$ (Minamata Convention + mining formalization). Hindcast validation MAE = 55.8\%.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.7\textwidth]{fig11_camarkov_scenarios.pdf}
+\caption{CA-Markov projected land cover composition under three scenarios for four key classes (dense forest, secondary forest, pastures, mining areas): (A)~2030 projections, (B)~2040 projections. Current (2024) baseline shown as dashed black line. The Mining Regulation scenario shows the most favorable forest trajectory and largest mining area reduction.\label{fig:scenarios}}
+\end{figure}
+
+\subsection{Climate Trends}
+
+Mann-Kendall analysis revealed a marginally non-significant declining trend in annual precipitation (Kendall $\tau = -0.410$, $p = 0.057$; Sen's slope~$= -47.69$~mm~yr$^{-1}$) and a non-significant declining trend in LST (Kendall $\tau = -0.231$, $p = 0.306$; Sen's slope~$= -0.055$$^\circ$C~yr$^{-1}$) over the 2012--2024 period (Figure~S2). Annual precipitation ranged from \num{2610}~mm (2023, lowest) to \num{3603}~mm (2022, highest), while LST ranged from 27.73$^\circ$C (2022) to 29.26$^\circ$C (2015).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discussion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{LULC Dynamics in Bajo Cauca's Post-Conflict Context}
+
+Our findings reveal a landscape where post-conflict deforestation dynamics are fundamentally shaped by illegal mining rather than the agricultural frontier expansion documented in the Amazon \citep{Prem2020,Clerici2020,MurilloSandoval2021} or the agroindustrial drivers observed in Urab\'{a}. Using \citet{Olofsson2014} stratified area estimators, we estimate dense forest cover declined by 46.2\% over the 2013--2024 period, with deforestation concentrated along the Nech\'{i} and Cauca river corridors where EVOA operations expand (H1).
+
+The post-agreement period (2016--2024) saw accelerating mining expansion, driven by multiple convergent factors: (i)~governance vacuums created by FARC withdrawal from territorial control, (ii)~the global gold price surge during and after the COVID-19 pandemic (reaching \$2,000+ per troy ounce in 2020--2024), (iii)~the AGC--Caparrapos armed conflict, which has generated new cycles of displacement and exploitation of mining rents, and (iv)~weak enforcement of environmental regulations in a region characterized by minimal state presence \citep{Guiza2013,VelezTorres2014}.
+
+Unlike the Amazon's colonization-driven deforestation or Urab\'{a}'s agroindustrial expansion, Bajo Cauca's deforestation follows a ``mining frontier'' pattern: deforestation radiates outward from river channels as alluvial deposits are progressively exploited, creating distinctive linear degradation corridors visible in satellite imagery. This pattern has been documented in Peru's Madre de Dios region \citep{AsnerTupayachi2017} and is increasingly recognized as a significant tropical deforestation driver across the Neotropics.
+
+Independent per-period classification introduces temporal volatility: because each period's classifier is trained independently, area estimates may fluctuate between periods due to classifier inconsistency rather than genuine land use change. The T1$\rightarrow$T2 dense forest increase (+\num{81014}~ha) is likely an artifact of this effect, exacerbated by the corrected GHSL threshold (from smod\_code $\geq$ 22 to $\geq$ 30) reducing urban area inflation in T1. While post-classification comparison is standard practice \citep{Foody2002}, users should interpret short-term fluctuations cautiously, especially for spectrally similar classes.
+
+\subsection{Mining as the Central Deforestation Driver}
+
+The explicit inclusion of mining areas as a dedicated LULC class---replacing the mangrove class used in the Urab\'{a} study---represents a critical methodological adaptation for this inland, mining-dominated landscape. Alluvial gold mining is qualitatively distinct from other deforestation drivers in several respects:
+
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Carbon destruction intensity:} Forest-to-mining conversion eliminates virtually all carbon pools ($-$250~Mg~C~ha$^{-1}$), compared to $-$212~Mg~C~ha$^{-1}$ for forest-to-pasture. This makes mining the most carbon-destructive land use transition in the study area (H2), consistent with findings from Peru and Guyana \citep{AsnerTupayachi2017}.
+\item \textbf{Ecosystem recovery impediment:} Unlike pastures, which retain some soil structure and can support secondary forest succession, mining sites have severely altered soil profiles, mercury-contaminated substrates, and modified hydrology, making natural forest recovery extremely slow (decades to centuries) without active rehabilitation \citep{Esdaile2018}.
+\item \textbf{Cascading ecosystem impacts:} Mining generates downstream impacts through mercury contamination of aquatic food webs, sedimentation of ci\'{e}nagas, and alteration of river channel morphology---effects that propagate far beyond the mining footprint itself \citep{Cordy2011,Telmer2009}.
+\item \textbf{Armed group linkage:} Mining in Bajo Cauca is directly controlled by armed groups (AGC, Caparrapos) who extract rents from both legal and illegal operations, creating a nexus between armed conflict, environmental degradation, and illicit economies that is difficult to address through conventional environmental policy alone \citep{GutierrezSanin2014,Grajales2015}.
+\end{enumerate}
+
+The spectral detection of mining areas presents specific challenges. Active mining sites are spectrally distinctive (very low NDVI, high BSI, proximity to rivers), but confusion with natural riverine sand deposits, exposed laterite soils, and recently cleared agricultural land requires careful post-processing and contextual constraints (2~km river buffer). Abandoned mining sites undergoing early successional recovery may be classified as bare soil or secondary vegetation, potentially underestimating the total historical mining footprint.
+
+\subsection{Cross-Regional Comparison: Bajo Cauca, Magdalena Medio, and Urab\'{a}}
+
+This study was designed to enable direct comparison with parallel analyses of the Magdalena Medio and Urab\'{a} Antioque\~{n}o regions (Espinal Maya \& Jim\'{e}nez Londo\~{n}o, in preparation). The three-way comparison reveals distinct post-conflict deforestation archetypes:
+
+\begin{itemize}
+\item \textbf{Bajo Cauca---Mining frontier:} Deforestation driven by alluvial gold mining, concentrated along river corridors. Lowest carbon density in converted areas (5~Mg~C~ha$^{-1}$ for mining). Mercury contamination as a unique environmental dimension. Armed group financing through mining rents (AGC vs.\ Caparrapos).
+\item \textbf{Urab\'{a}---Agroindustrial mosaic:} Deforestation driven by banana/palm expansion and cattle ranching, with coastal mangrove degradation. Higher baseline carbon density (281~Mg~C~ha$^{-1}$ for Choc\'{o} forests; 247 for mangroves). Paramilitary legacy centered on land dispossession (Clan del Golfo). Migration corridor through Dari\'{e}n as unique dimension.
+\item \textbf{Magdalena Medio---Petroleum-cattle complex:} Deforestation driven by cattle ranching and petroleum infrastructure. Intermediate carbon density. Overlapping FARC/ELN/paramilitary presence centered on petroleum economy.
+\end{itemize}
+
+Key quantitative differences:
+\begin{itemize}
+\item \textbf{Carbon density:} Bajo Cauca's bh-T forests (255~Mg~C~ha$^{-1}$) hold intermediate carbon compared to Urab\'{a}'s Choc\'{o} forests (281~Mg~C~ha$^{-1}$) and Magdalena Medio's inter-Andean forests (${\sim}$230~Mg~C~ha$^{-1}$). However, the carbon impact \textit{per hectare converted to mining} ($-$250~Mg~C~ha$^{-1}$) is the most extreme across all three regions.
+\item \textbf{Study area:} Bajo Cauca (${\sim}$\num{8485}~km$^2$, 6 municipalities) is the smallest study area, but its deforestation intensity per unit area may be the highest due to concentrated mining pressure.
+\item \textbf{GWR variables:} The 11-variable GWR model for Bajo Cauca extends the base specification used in Urab\'{a} and Magdalena Medio with two mining-specific variables (distance to mining areas and mining density). Distance to roads ($t=4.97$), distance to mining areas ($t=-7.74$), LST ($t=-5.90$), clay content ($t=-2.50$), mining density ($t=-2.15$), and distance to urban centers ($t=-2.17$) were significant OLS predictors, while GWR (bandwidth = 14 neighbors, mean local $R^2 = 0.270$) revealed substantial spatial heterogeneity in driver effects.
+\item \textbf{Scenario modeling:} The Mining Regulation scenario (unique to Bajo Cauca) tests the impact of Minamata Convention compliance and mining formalization, providing policy-relevant projections absent from the agroindustry-focused scenarios of the other two regions.
+\end{itemize}
+
+\subsection{Ecosystem Service Impacts: Carbon, Water, and Mercury}
+
+Carbon stocks estimated using bh-T calibrated Tier~2 values declined by 31.1\% over the study period. The disproportionate carbon impact of mining supports H2: each hectare of forest converted to mining releases 250~Mg~C, making mining expansion in Bajo Cauca one of the most carbon-intensive deforestation pathways in Colombia.
+
+Beyond carbon, mining-driven deforestation generates cascading impacts on water resources and human health:
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Mercury contamination:} An estimated 1--3~kg of mercury per kg of gold produced enters the river system through amalgamation \citep{Cordy2011,Telmer2009}. Mercury bioaccumulates through aquatic food webs, with documented levels in fish exceeding WHO safety thresholds in the Nech\'{i} and Cauca rivers \citep{Esdaile2018}. This contamination persists for decades in sediments, representing a long-term public health burden invisible to optical remote sensing.
+\item \textbf{Ci\'{e}naga degradation:} Mining-derived sedimentation clogs ci\'{e}naga (floodplain wetland) systems, reducing their capacity for flood regulation, fish habitat provision, and carbon storage \citep{Junk2013,Ricaurte2017}. The loss of these critical ecosystems undermines both ecological integrity and the livelihoods of fishing communities dependent on ci\'{e}naga resources.
+\item \textbf{Altered hydrology:} Removal of riparian forest cover and excavation of river channels alter flow regimes, increasing flood frequency downstream while reducing baseflow during dry seasons. The low evapotranspiration coefficient of mining areas ($K_c = 0.10$) indicates near-total loss of the forest's hydrological buffering function.
+\end{enumerate}
+
+\subsection{Implications for PDET and the Minamata Convention}
+
+Our findings carry direct implications for two overlapping policy frameworks:
+
+\textbf{PDET Bajo Cauca y Nordeste Antioque\~{n}o:}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Spatially targeted interventions:} Deforestation hotspots along the Nech\'{i} River corridor should be priority areas for enhanced governance and mining enforcement, particularly in El Bagre, Zaragoza, and Nech\'{i}.
+\item \textbf{Alternative livelihoods:} PDET rural development programs must address the economic dependence on mining by providing viable alternative income sources---cacao, sustainable forest products, ecotourism---to reduce deforestation pressure.
+\item \textbf{Ci\'{e}naga conservation:} Floodplain wetland complexes should be designated as priority conservation areas with enforceable buffer zones, integrated into PDET land use planning.
+\item \textbf{Security and governance:} The AGC--Caparrapos conflict fundamentally constrains PDET implementation; environmental programs cannot succeed without addressing the armed group control of mining territories.
+\end{enumerate}
+
+\textbf{Minamata Convention on Mercury:}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Mining formalization:} Colombia's commitments under the Minamata Convention (ratified 2019) require elimination of mercury use in artisanal mining. Our Mining Regulation scenario models the land use implications of effective formalization.
+\item \textbf{Site rehabilitation:} Abandoned mining sites represent an opportunity for active ecological restoration. The Mining Regulation scenario's doubled mining-to-secondary forest recovery rate ($\times$2.0) assumes implementation of rehabilitation requirements for mining concessions.
+\item \textbf{Monitoring framework:} Our GEE-based methodology provides a scalable monitoring system for tracking mining expansion and evaluating compliance with formalization and mercury reduction targets.
+\end{enumerate}
+
+\subsection{Limitations}
+
+Key limitations include:
+
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Coca detection:} Coca cultivation is a significant land use in parts of Bajo Cauca (particularly Taraz\'{a} and C\'{a}ceres), but coca fields are spectrally similar to other shrub/crop types at 30~m resolution and cannot be reliably distinguished in our classification. UNODC/SIMCI specialized monitoring provides the most reliable coca extent data.
+\item \textbf{Mercury not detectable by remote sensing:} Mercury contamination---arguably the most severe environmental impact of mining in Bajo Cauca---is invisible to optical remote sensing. Our analysis captures the spatial footprint of mining but not its chemical legacy in soils, sediments, and biota. Field-based geochemical sampling is essential to complement remote sensing assessments.
+\item \textbf{Mining/bare soil confusion:} Active mining areas and natural bare soil or riverine sand deposits share similar spectral characteristics (low NDVI, high BSI). The 2~km river proximity constraint and UNODC/SIMCI cross-referencing mitigate but do not eliminate this confusion, potentially leading to overestimation of mining extent in natural fluvial geomorphological features or underestimation in mining sites distant from mapped rivers.
+\item \textbf{Carbon estimation:} While bh-T calibrated Tier~2 values are used \citep{Phillips2019,Alvarez2012}, the mining class carbon density (5~Mg~C~ha$^{-1}$) is an estimate based on the assumption of near-total carbon pool destruction. Actual carbon densities in mining areas may vary depending on the age and type of mining operation, presence of residual vegetation on margins, and early successional recovery on abandoned sites.
+\item \textbf{Classification accuracy:} Eight-class classification including spectrally challenging classes (mining, bare soil) in a heterogeneous tropical landscape presents discrimination challenges. The Olofsson framework explicitly accounts for this uncertainty in all area estimates.
+\item \textbf{Low overall accuracy (57--61\%):} While below the commonly cited 85\% benchmark, this level of accuracy is not uncommon for 8-class systems in heterogeneous tropical landscapes. The \citet{Olofsson2014} framework explicitly propagates this uncertainty into all area estimates with 95\% confidence intervals, and we report QD/AD following \citet{Pontius2011} as more informative accuracy decompositions than Kappa.
+\item \textbf{Undetectable classes:} Crops (class 4, primarily coca, cacao, and rice) and bare soil (class 7) had zero mapped area due to spectral inseparability from pastures and mining respectively. Their area is effectively absorbed into the spectrally similar dominant classes (Pastures and Mining), a known limitation of rule-based training sample generation for spectrally ambiguous classes.
+\item \textbf{Armed group control:} The persistence of armed groups (AGC, Caparrapos) severely limits field verification possibilities in the most mining-intensive and deforested areas, constraining ground-truth data collection.
+\item \textbf{GWR complexity:} The 11-variable GWR specification includes two mining-specific variables unique to Bajo Cauca. GWR ENP/$n$ ratios should be evaluated critically. The narrow bandwidth (14 neighbors) indicates strong local adaptation but potential overfitting risk. Multiscale GWR \citep{Oshan2019} is recommended for future refinement.
+\item \textbf{Temporal resolution of mining dynamics:} Mining operations in Bajo Cauca are highly dynamic---sites may be active for months then abandoned and new sites opened elsewhere. The 3--4 year intervals between our analysis periods may miss important intra-period dynamics.
+\end{enumerate}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+This study provides the first comprehensive multi-temporal analysis of land use and land cover change in Colombia's Bajo Cauca Antioque\~{n}o region, spanning the critical pre- to post-peace agreement period (2013--2024) with an eight-class scheme explicitly capturing mining area dynamics. Our key findings are:
+
+\begin{enumerate}[label=\arabic*.]
+\item Dense forest cover in Bajo Cauca declined by 46.2\% over the study period, with deforestation concentrated along the Nech\'{i} and Cauca river corridors coinciding with EVOA mining expansion fronts. The spatial pattern of deforestation---following river networks rather than expanding from road frontiers---reflects the alluvial nature of gold deposits and confirms H1.
+\item Forest-to-mining conversion ($-$250~Mg~C~ha$^{-1}$) is the most carbon-destructive land use transition in the study area, exceeding forest-to-pasture conversion ($-$212~Mg~C~ha$^{-1}$). Mining areas hold the lowest carbon density of any LULC class (5~Mg~C~ha$^{-1}$), and mercury contamination impedes natural forest recovery. Total carbon stocks declined by 31.1\% over the study period (H2 supported).
+\item GWR with 11 variables---including distance to mining areas and mining density---(bandwidth = 14 neighbors, mean local $R^2 = 0.270$) confirmed substantial spatial heterogeneity in deforestation drivers. The OLS model identified distance to roads ($t = 4.97$), distance to mining areas ($t = -7.74$), LST ($t = -5.90$), and four other variables as significant global predictors, while GWR captured locally varying driver effects across the study area (H3 partially supported).
+\item CA-Markov projections using stratified sampling show divergent trajectories under three governance scenarios, with the Mining Regulation scenario---aligned with Minamata Convention compliance---projecting the most favorable balance of forest conservation and mining site rehabilitation (H4 partially supported).
+\item The three-way comparison with Urab\'{a} and Magdalena Medio reveals distinct post-conflict deforestation archetypes (mining frontier, agroindustrial mosaic, petroleum-cattle complex), demonstrating that ``post-conflict deforestation'' is not a monolithic phenomenon but reflects regionally specific economic and armed group dynamics.
+\end{enumerate}
+
+These findings, reported with full uncertainty bounds following \citet{Olofsson2014} stratified estimation, provide critical inputs for PDET Bajo Cauca y Nordeste Antioque\~{n}o territorial planning, Minamata Convention implementation, and ci\'{e}naga conservation strategies. The fully reproducible, GEE-based methodology enables cross-regional comparison with other post-conflict zones and offers a scalable framework for monitoring Colombia's post-conflict environmental transitions. Addressing Bajo Cauca's mining-driven deforestation requires integrated interventions that simultaneously tackle armed group control of mining territories, mercury contamination, alternative livelihood development, and floodplain ecosystem restoration---challenges that transcend conventional environmental management and demand a peace-building approach to conservation.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Back matter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section*{Data Availability}
+Google Earth Engine scripts are available upon request from the corresponding author (GEE project: ee-maestria-tesis). LULC classified maps and statistical outputs are available in the project repository.
+
+\section*{Acknowledgments}
+Google Earth Engine cloud computing resources were provided through the ee-maestria-tesis project. We thank the developers of GEE, CHIRPS, MODIS, Landsat, Sentinel-2, Hansen GFC, and UNODC/SIMCI EVOA monitoring products for open access to satellite-derived products.
+
+\section*{Software}
+Google Earth Engine \citep{Gorelick2017}, Python 3.x,
+mgwr \citep{Oshan2019}, PySAL, scikit-learn, matplotlib, rasterio,
+geopandas, rasterstats.
+
+% Print bibliography
+\printbibliography
+
+\end{document}

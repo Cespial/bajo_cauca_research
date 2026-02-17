@@ -1,0 +1,29 @@
+{
+  "morans_i": {
+    "I": 0.037321,
+    "expected_I": -0.000667,
+    "variance": 2.97e-06,
+    "z_score": 22.01,
+    "p_value": 0.0,
+    "significant": "True"
+  },
+  "gi_star": {
+    "hotspot_99": 347,
+    "hotspot_95": 26,
+    "hotspot_90": 23,
+    "not_significant": 326,
+    "coldspot_90": 35,
+    "coldspot_95": 122,
+    "coldspot_99": 621
+  },
+  "gi_z_stats": {
+    "mean": -0.4782,
+    "max": 8.661,
+    "min": -4.7696
+  },
+  "deforestation_rate_mean": 0.0273,
+  "kde": {
+    "n_points": 41,
+    "max_density": 0.000208
+  }
+}

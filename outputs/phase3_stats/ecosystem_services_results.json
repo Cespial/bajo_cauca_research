@@ -1,0 +1,43 @@
+{
+  "pre_acuerdo": {
+    "year": 2013,
+    "carbon_Mg_C": 236154250.0,
+    "water_yield_mm": 2434.1,
+    "baseflow_mm": 785.3,
+    "habitat_quality_mean": 0.1899,
+    "habitat_quality_std": 0.1108
+  },
+  "transicion": {
+    "year": 2016,
+    "carbon_Mg_C": 244772629.0,
+    "water_yield_mm": 2183.8,
+    "baseflow_mm": 723.5,
+    "habitat_quality_mean": 0.2036,
+    "habitat_quality_std": 0.1165
+  },
+  "post_acuerdo_1": {
+    "year": 2020,
+    "carbon_Mg_C": 219132862.0,
+    "water_yield_mm": 1930.2,
+    "baseflow_mm": 559.1,
+    "habitat_quality_mean": 0.1823,
+    "habitat_quality_std": 0.1146
+  },
+  "post_acuerdo_2": {
+    "year": 2024,
+    "carbon_Mg_C": 162727947.0,
+    "water_yield_mm": 1865.7,
+    "baseflow_mm": 730.4,
+    "habitat_quality_mean": 0.2313,
+    "habitat_quality_std": 0.1135
+  },
+  "carbon_change_2013_2016": {
+    "net_Mg_C": 8618380.0
+  },
+  "carbon_change_2016_2020": {
+    "net_Mg_C": -25639767.0
+  },
+  "carbon_change_2020_2024": {
+    "net_Mg_C": -56404985.0
+  }
+}
